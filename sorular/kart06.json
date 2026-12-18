@@ -1,0 +1,95 @@
+{
+  "no": "06",
+  "odevler": [
+    11,
+    12
+  ],
+  "konu": "operatörler ve şablonlar (Ödev 11–12)",
+  "sorular": [
+    {
+      "soru": "Bir operatörü üye fonksiyon mu, serbest fonksiyon mu yazarsın?",
+      "kisa": "Nesneyi değiştirenler (`+=`, `()`, `[]`, `=`) üye; iki tarafı eşit olan `+`, `*`, `==` serbest.",
+      "maddeler": [
+        "Serbest `operator*` sayesinde `2.0 * A` da yazılabilir; üye olsaydı sol taraf mutlaka Matris olmalıydı.",
+        "Yaygın kalıp: `+=`'yı üye yaz, `+`'yı onun üzerinden serbest yaz.",
+        "`=`, `()`, `[]`, `->` dilin kuralı gereği yalnız üye olabilir."
+      ],
+      "mulakatta": "Sol taraf her zaman benim türüm değilse operatörü serbest yazarım.",
+      "kod": "Matris& operator+=(const Matris& b);              // üye: kendini değiştirir\nMatris operator+(Matris a, const Matris& b) {     // serbest\n    a += b;\n    return a;\n}"
+    },
+    {
+      "soru": "İki matris ne zaman çarpılabilir? Sonuç kaç×kaç? Maliyeti ne?",
+      "kisa": "(R×K)·(K×C): iç boyutlar eşit olmalı, sonuç R×C; n×n için O(n³) çarpma.",
+      "maddeler": [
+        "Sonucun (i, j) elemanı: A'nın i. satırı ile B'nin j. sütununun nokta çarpımı.",
+        "Çarpım değişmeli değil: AB ≠ BA (çoğu zaman boyutlar bile tutmaz).",
+        "(AB)ᵀ = BᵀAᵀ: Kalman'da P'nin simetrik kaldığını gösterirken lazım olur."
+      ],
+      "mulakatta": "İç boyutlar tutar, dış boyutlar kalır.",
+      "gorsel": "kart06_1"
+    },
+    {
+      "soru": "`operator()` neden iki kez yazılır (`const` ve `const` olmayan)?",
+      "kisa": "Biri yazmak için referans döndürür, diğeri `const` nesneden okumak içindir.",
+      "maddeler": [
+        "Yalnız `const` olmayan sürüm olsaydı, `const Matris&` alan her fonksiyonda `m(0,0)` derlenmezdi.",
+        "Yalnız `const` sürüm olsaydı, `m(0,0) = 5` yazamazdın.",
+        "Aynı çift standart kütüphanede de var: `vector::operator[]`, `at`."
+      ],
+      "mulakatta": "const doğruluğu için okuma ve yazma kapıları ayrıdır."
+    },
+    {
+      "soru": "Şablonlar neden başlık dosyasında tanımlanır?",
+      "kisa": "Derleyici `Mat<4,2>`'yi kullanıldığı yerde gövdeyi görerek üretir; gövde başka .cpp'de olursa göremez.",
+      "maddeler": [
+        "Sonuç: bağlayıcı \"unresolved external symbol\" (çözülemeyen sembol) hatası verir.",
+        "Çare: gövdeyi başlığa yaz ya da kullanılacak türleri .cpp'de açıkça örnekle (`template struct Mat<4,4>;`)."
+      ],
+      "mulakatta": "Şablon bir kalıptır; kalıbın kendisi derleyicinin görebileceği yerde, başlıkta olmalı.",
+      "gorsel": "kart06_4"
+    },
+    {
+      "soru": "Tür olmayan şablon parametresi ve `static_assert` ne işe yarar?",
+      "kisa": "`template<int R, int C>` boyutu türün parçası yapar; `static_assert` kuralı derlemede kontrol eder.",
+      "maddeler": [
+        "Yanlış boyutlu çarpım program çalışmadan, derlerken yakalanır.",
+        "`static_assert(R == C, \"...\")` ile `birim()` yalnız kare matriste derlenir.",
+        "Çalışma zamanı hatası yerine derleme hatası: gömülü/gerçek zamanlı sistemde çok değerlidir."
+      ],
+      "mulakatta": "Hatayı ne kadar erken yakalarsam o kadar ucuz.",
+      "kod": "Mat<4, 4> F;  Mat<2, 4> H;\nauto x = F * H;   // derlenmez: (4×4)·(2×4)\n\nstatic_assert(sizeof(Mat<3,3>) == 9 * sizeof(double));"
+    },
+    {
+      "soru": "Sabit boyutlu matriste `std::array` mı `std::vector` mı?",
+      "kisa": "`std::array`: veri nesnenin içinde durur, öbekten ayırma olmaz, boyut derlemede bilinir.",
+      "maddeler": [
+        "Her karede yüzlerce küçük matris oluşturan takip döngüsünde öbek ayırma pahalı ve öngörülemez.",
+        "Derleyici sabit sınırlı döngüleri açabilir (unroll) ve vektörleştirebilir.",
+        "Boyut çalışırken belli oluyorsa (nokta bulutu, n tespit) `vector` / `MatrixXd`."
+      ],
+      "mulakatta": "Kalman matrislerinin boyutu bellidir; onları sabit boyutlu tutarım.",
+      "tablo": [
+        [
+          "",
+          "std::array / Matrix4d",
+          "std::vector / MatrixXd"
+        ],
+        [
+          "Bellek",
+          "nesnenin içinde",
+          "öbekte"
+        ],
+        [
+          "Boyut",
+          "derlemede",
+          "çalışırken"
+        ],
+        [
+          "Yanlış boyut",
+          "derleme hatası",
+          "çalışma hatası"
+        ]
+      ]
+    }
+  ]
+}

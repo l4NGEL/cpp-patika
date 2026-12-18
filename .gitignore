@@ -1,0 +1,8 @@
+build/
+ucuncu/eigen/
+ucuncu/opencv/
+ilerleme.json
+__pycache__/
+.vs/
+.vscode/
+*.exe

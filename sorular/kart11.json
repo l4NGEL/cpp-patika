@@ -1,0 +1,74 @@
+{
+  "no": "11",
+  "odevler": [
+    21,
+    22
+  ],
+  "konu": "süre ölçümü ve thread'ler (Ödev 21–22)",
+  "sorular": [
+    {
+      "soru": "C++'ta bir işin süresini nasıl ölçersin? Neden `steady_clock`?",
+      "kisa": "`std::chrono::steady_clock::now()` farkını `duration<double, std::milli>` ile ms'ye çevir; steady_clock hiç geri gitmez.",
+      "maddeler": [
+        "`system_clock` duvar saatidir; NTP ya da kullanıcı saati ayarlarsa geri gidebilir. Zaman damgası için onu kullan.",
+        "Tek ölçüme güvenme: birkaç kez ölç, en kısasını ya da medyanı al.",
+        "Gerçek zamanlıda ortalama yetmez: kare başına en kötü süreye (p99) de bak."
+      ],
+      "mulakatta": "Süre için steady_clock, birkaç tekrar ve Release derleme.",
+      "kod": "auto bas = std::chrono::steady_clock::now();\nis_yap();\ndouble ms = std::chrono::duration<double, std::milli>(\n    std::chrono::steady_clock::now() - bas).count();"
+    },
+    {
+      "soru": "Görüntüyü sütun sütun dolaşmak neden yavaş?",
+      "kisa": "Bellek satır satır saklanır; işlemci 64 baytlık önbellek satırları getirir. Satır satır dolaşırsan bir getirme 16 int'e yeter, sütun sütun dolaşırsan her eleman yeni bir getirme ister.",
+      "maddeler": [
+        "`cv::Mat` de satır satır saklanır: dış döngü y, iç döngü x.",
+        "Aynı sayıda işlem, farklı bellek erişim düzeni: bizim ölçümde 2048×2048'de ~2.5–3 kat.",
+        "Büyük veride darboğaz çoğu zaman işlem değil bellek erişimidir."
+      ],
+      "mulakatta": "Ardışık erişim önbellek dostudur; piksel döngüsünde iç döngü x olmalı.",
+      "gorsel": "kart11_2"
+    },
+    {
+      "soru": "Debug ve Release derleme farkı? Performansı hangisinde ölçersin?",
+      "kisa": "Debug: optimizasyon kapalı, hata ayıklama bilgisi ve kontroller açık. Release: `/O2` (ya da `-O2`), kontroller kapalı. Performans Release'te ölçülür.",
+      "maddeler": [
+        "Fark 5–20 kat olabilir; Debug sayısı yanıltır.",
+        "Release'te derleme `NDEBUG` tanımlar: `assert` kaybolur.",
+        "Optimizasyon kullanılmayan sonucu silebilir; ölçtüğün kodun sonucunu bir yerde kullan.",
+        "Önce ölç, sonra optimize et: tahmin edilen darboğaz çoğu zaman gerçek değildir."
+      ],
+      "mulakatta": "Performans sayısı söylerken hangi derlemede, hangi donanımda ölçtüğümü de söylerim."
+    },
+    {
+      "soru": "`std::thread` nasıl başlatılır, join etmezsen ne olur?",
+      "kisa": "Kurucuya verilen fonksiyon/lambda hemen yeni thread'de çalışır; `join()` bitmesini bekler. Join ya da detach edilmeden yok edilen thread `std::terminate` çağırır.",
+      "maddeler": [
+        "Lambda'ya değişkenleri dikkatle yakala: döngü sayacını referansla yakalarsan thread çalışırken değişmiş olabilir.",
+        "C++20 `std::jthread` yıkıcısında kendisi join eder.",
+        "`detach()` neredeyse hiç doğru değil: thread'in neye eriştiğini kimse izlemez."
+      ],
+      "mulakatta": "Her thread'i join ederim; mümkünse jthread ya da RAII sarmalayıcı."
+    },
+    {
+      "soru": "Veri yarışı nedir? `++n` neden thread güvenli değil?",
+      "kisa": "İki thread aynı belleğe, en az biri yazarak, senkronizasyonsuz erişirse davranış tanımsızdır. `++n` oku-artır-yaz üç adımdır; araya girilince artış kaybolur.",
+      "maddeler": [
+        "Çözüm: `std::mutex` + `std::lock_guard` ya da tek değişken için `std::atomic`.",
+        "Bizim testte kilitsiz 8×100000 artış 270 bin ile 530 bin arası çıktı.",
+        "Thread sanitizer (`-fsanitize=thread`) veri yarışlarını çalışma anında yakalar."
+      ],
+      "mulakatta": "Paylaşılan ve yazılan her veri ya kilitle ya da atomic ile korunur."
+    },
+    {
+      "soru": "Deadlock nedir, nasıl önlenir?",
+      "kisa": "İki thread birer kilit tutup birbirinin kilidini sonsuza dek bekler. En yaygın neden: aynı kilitleri farklı sırada almak.",
+      "maddeler": [
+        "`std::scoped_lock kilit(a, b);` birden çok kilidi kilitlenmeden kaçınarak alır (C++17).",
+        "Ya da her yerde aynı kilit sırası (örneğin adres sırası).",
+        "Kilit tutarken bilinmeyen kodu (geri çağırma) çağırma; kilitli bölgeyi kısa tut."
+      ],
+      "mulakatta": "Birden çok kilidi tek hamlede scoped_lock ile alırım.",
+      "gorsel": "kart11_5"
+    }
+  ]
+}

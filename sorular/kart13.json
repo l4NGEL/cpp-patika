@@ -1,0 +1,73 @@
+{
+  "no": "13",
+  "odevler": [
+    25,
+    26
+  ],
+  "konu": "bayt paketleri ve cv::Mat (Ödev 25–26)",
+  "sorular": [
+    {
+      "soru": "Little-endian ile big-endian farkı? Kodda nasıl ele alırsın?",
+      "kisa": "Çok baytlı bir sayının hangi baytının önce geldiği. LE düşük baytı önce koyar (x86, ARM, MAVLink), BE yüksek baytı (ağ protokolleri).",
+      "maddeler": [
+        "Kaydırma ve `|` ile birleştir: kod makinenin kendi sırasından bağımsız olur.",
+        "Kaydırmadan önce baytı geniş türe çevir: `uint32_t(p[3]) << 24`; yoksa int taşar.",
+        "İşaretli alan: önce işaretsiz oku, sonra `int16_t`'ye çevir (0xFF6A → -150)."
+      ],
+      "mulakatta": "Protokol belgesi sırayı söyler; ben alan alan kaydırarak okurum.",
+      "gorsel": "kart13_1"
+    },
+    {
+      "soru": "CRC ne işe yarar? Basit toplamdan farkı ne?",
+      "kisa": "İletimde bozulan bitleri yakalamak için verinin 16/32 bitlik özeti. Gönderen ekler, alıcı yeniden hesaplar; tutmazsa paket atılır.",
+      "maddeler": [
+        "Toplam, baytların yeri değişince ya da iki hata birbirini götürünce fark etmez; CRC eder.",
+        "CRC-16 bütün tek bit hatalarını ve 16 bite kadar ardışık hataları yakalar.",
+        "CRC bütünlük içindir, güvenlik değil: kasıtlı değişikliğe karşı HMAC/imza gerekir.",
+        "Parametreler (polinom, başlangıç, yansıtma) protokolden protokole değişir; kontrol değeri \"123456789\" ile doğrula."
+      ],
+      "mulakatta": "CRC kazara bozulmayı yakalar; kötü niyete karşı koruma değildir."
+    },
+    {
+      "soru": "Ağdan gelen tamponu struct'a `memcpy` etmek neden riskli?",
+      "kisa": "Derleyici alanları hizalamak için dolgu ekler, makinenin endianness'i karşı taraftan farklı olabilir ve bazı işlemciler hizasız okumada hata verir.",
+      "maddeler": [
+        "`{uint8_t; uint32_t;}` 5 değil 8 bayttır.",
+        "`#pragma pack(1)` dolguyu kaldırır ama endianness'i çözmez ve derleyiciye özeldir.",
+        "Güvenli yol: alan alan okuma; kod üreticiler (MAVLink, protobuf) bunu senin yerine yapar."
+      ],
+      "mulakatta": "Paket alanlarını tek tek, kaydırarak okurum; struct'ı ham baytlara güvenmem.",
+      "gorsel": "kart13_3"
+    },
+    {
+      "soru": "`cv::Mat` bellekte nasıl durur? Bir piksele nasıl erişirsin?",
+      "kisa": "Satır satır, tek blok (genelde sürekli). Her satır `step` bayt. Erişim: `m.at<uchar>(y, x)` gri, `m.at<cv::Vec3b>(y, x)` renkli; önce satır (y), sonra sütun (x).",
+      "maddeler": [
+        "Renkli görüntü OpenCV'de BGR sırasındadır, RGB değil.",
+        "Tür: `CV_8UC1` (8 bit, 1 kanal), `CV_8UC3`, `CV_32FC1`...",
+        "Hızlı döngü: `m.ptr<uchar>(y)` ile satır işaretçisi al, iç döngüde x."
+      ],
+      "mulakatta": "Mat satır satır saklanır; at(y, x) satır önce, renk BGR."
+    },
+    {
+      "soru": "`cv::Mat b = a;` ile `a.clone()` farkı ne?",
+      "kisa": "Atama yalnız başlığı kopyalar, piksel verisini paylaşır (referans sayımı). `clone()` ve `copyTo()` veriyi derin kopyalar.",
+      "maddeler": [
+        "`b` üzerinde yaptığın değişiklik `a`'yı da değiştirir.",
+        "Bu yüzden Mat'i değerle geçirmek ucuzdur; ama başka thread'e veriyorsan clone et.",
+        "Son referans yok olunca bellek serbest kalır (shared_ptr gibi)."
+      ],
+      "mulakatta": "Mat ataması veriyi paylaşır; bağımsız kopya için clone."
+    },
+    {
+      "soru": "Kendi görüntü sınıfınla `cv::Mat` arasında nasıl dönüşüm yaparsın?",
+      "kisa": "Mat'in kendi belleğini kullanmayan kurucusu var: `cv::Mat(h, w, CV_8UC1, veri_ptr)` kopyalamadan sarar. Ters yönde `ptr` ile satır satır kopyalarsın.",
+      "maddeler": [
+        "Sarılan Mat belleğin sahibi değildir: kaynak yaşadığı sürece geçerlidir.",
+        "Mat sürekli değilse (`isContinuous()` false) tek memcpy yapma, satır satır kopyala.",
+        "Ödev 26'da Ödev 04'teki `Goruntu` sınıfını Mat'e bağlayacaksın."
+      ],
+      "mulakatta": "Kopyasız sarma hızlıdır ama ömrü kaynak belleğe bağlıdır."
+    }
+  ]
+}

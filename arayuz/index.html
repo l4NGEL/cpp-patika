@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>C++ Patikası</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --zemin: #0f1117; --panel: #161a23; --panel2: #1c2130; --cizgi: #2a3142;
+    --yazi: #d8dce6; --soluk: #8a93a6; --vurgu: #7aa2f7; --yesil: #5fd38d;
+    --kirmizi: #f7768e; --sari: #e0af68; --mor: #bb9af7; --turkuaz: #7dcfff;
+    --kod: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--zemin); color: var(--yazi);
+    font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 8px 14px;
+    background: var(--panel); border-bottom: 1px solid var(--cizgi); flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; letter-spacing: .3px; }
+  header h1 span { color: var(--vurgu); }
+  select, button { font: inherit; color: var(--yazi); background: var(--panel2);
+    border: 1px solid var(--cizgi); border-radius: 6px; padding: 5px 10px; }
+  select { min-width: 330px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--vurgu); }
+  button.ana { background: #24407a; border-color: #3b5fae; font-weight: 600; }
+  button.ana:hover { background: #2d4e94; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .gun { color: var(--soluk); font-size: 13px; }
+  .durum { margin-left: auto; color: var(--soluk); font-size: 13px; }
+  .kisayol { color: var(--soluk); font-size: 12px; }
+
+  main { flex: 1; display: grid; grid-template-columns: 44% 6px 1fr; min-height: 0; }
+  .ayrac { background: var(--cizgi); cursor: col-resize; }
+  .ayrac:hover { background: var(--vurgu); }
+
+  /* Görev paneli kapalıyken: yalnız ince bir şerit kalır, tıklayınca açılır */
+  main.kapali { grid-template-columns: 34px 0 1fr !important; }
+  main.kapali .sol > * { display: none; }
+  main.kapali .sol .serit { display: flex; }
+  main.kapali .ayrac { pointer-events: none; }
+  .serit { display: none; flex: 1; align-items: center; justify-content: flex-start;
+    padding-top: 14px; flex-direction: column; gap: 10px; cursor: pointer;
+    background: var(--panel); border-right: 1px solid var(--cizgi); color: var(--soluk);
+    font-size: 13px; user-select: none; }
+  .serit:hover { color: var(--yazi); background: var(--panel2); }
+  .serit span { writing-mode: vertical-rl; letter-spacing: 1px; }
+  .kapat { margin-left: auto; align-self: center; background: none; border: none;
+    color: var(--soluk); padding: 2px 8px; font-size: 13px; }
+  .kapat:hover { color: var(--yazi); }
+
+  .sol, .sag { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .sekmeler { display: flex; gap: 2px; padding: 6px 8px 0; background: var(--panel);
+    border-bottom: 1px solid var(--cizgi); }
+  .sekme { padding: 6px 12px; border: 1px solid transparent; border-bottom: none;
+    border-radius: 6px 6px 0 0; color: var(--soluk); cursor: pointer; font-size: 14px;
+    font-family: inherit; background: none; }
+  .sekme.etkin { background: var(--zemin); color: var(--yazi); border-color: var(--cizgi); }
+  .sekme .nokta { color: var(--sari); margin-left: 4px; }
+
+  /* Sol: görev metni */
+  .metin { flex: 1; overflow: auto; padding: 18px 26px 40px; }
+  .metin h1 { font-size: 22px; margin: 4px 0 12px; }
+  .metin h2 { font-size: 17px; margin: 24px 0 8px; color: var(--vurgu);
+    border-bottom: 1px solid var(--cizgi); padding-bottom: 4px; }
+  .metin h3 { font-size: 15px; margin: 18px 0 6px; }
+  .metin code { font-family: var(--kod); font-size: 13.5px; background: var(--panel2);
+    padding: 1px 5px; border-radius: 4px; color: var(--turkuaz); }
+  .metin pre { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 8px;
+    padding: 10px 14px; overflow: auto; }
+  .metin pre code { background: none; padding: 0; color: var(--yazi); }
+  .metin table { border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+  .metin th, .metin td { border: 1px solid var(--cizgi); padding: 5px 9px; text-align: left;
+    vertical-align: top; }
+  .metin th { background: var(--panel2); }
+  .metin blockquote { margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--mor);
+    background: #1d1a2b; border-radius: 0 8px 8px 0; }
+  .metin details { margin: 6px 0; background: var(--panel); border: 1px solid var(--cizgi);
+    border-radius: 8px; padding: 6px 12px; }
+  .metin summary { cursor: pointer; color: var(--sari); font-weight: 600; }
+  .metin details[open] summary { margin-bottom: 6px; }
+  .metin hr { border: none; border-top: 1px solid var(--cizgi); margin: 20px 0; }
+  .bos { color: var(--soluk); font-style: italic; }
+
+  /* Kazanımlar ve Patika sekmeleri */
+  .durumkutu { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .etiket { padding: 4px 10px; border-radius: 12px; font-size: 13px; background: var(--panel2);
+    border: 1px solid var(--cizgi); }
+  .etiket.yesil { color: var(--yesil); border-color: #2f6b4a; }
+  .etiket.kirmizi { color: var(--kirmizi); border-color: #6b2f3c; }
+  .kazanim-liste { list-style: none; padding: 0; margin: 8px 0; }
+  .kazanim-liste li { margin: 6px 0; }
+  .kazanim-liste label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
+    padding: 8px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--cizgi); }
+  .kazanim-liste label:hover { border-color: var(--vurgu); }
+  .kazanim-liste input { margin-top: 4px; accent-color: var(--yesil); width: 16px; height: 16px; }
+  .kazanim-liste .tamam { color: var(--soluk); text-decoration: line-through; text-decoration-color: #3b4458; }
+  .cubuk { height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; }
+  .cubuk > div { height: 100%; background: linear-gradient(90deg, #3b8f63, var(--yesil)); }
+  .not-alan { width: 100%; min-height: 90px; resize: vertical; background: var(--panel);
+    color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px 10px;
+    font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  .kucuk { color: var(--soluk); font-size: 12.5px; }
+  .ozet { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 18px; }
+  .ozet > div { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 10px;
+    padding: 10px 14px; }
+  .ozet b { font-size: 22px; display: block; }
+  table.patika { width: 100%; }
+  table.patika td { vertical-align: middle; }
+  table.patika tr.hazir { cursor: pointer; }
+  table.patika tr.hazir:hover td { background: var(--panel2); }
+  table.patika tr.secili td { background: #1f2a44; }
+  table.patika tr.yok td { color: #566079; }
+  table.patika .gunhucre { color: var(--soluk); white-space: nowrap; }
+
+  /* Kazanım quizi */
+  .quiz { margin: 4px 0 6px 30px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--vurgu);
+    border-radius: 10px; }
+  .quiz .baslik { font-size: 11.5px; letter-spacing: .6px; text-transform: uppercase; color: var(--vurgu);
+    font-weight: 700; }
+  .quiz pre { margin: 8px 0; }
+  .quiz .qsoru { font-weight: 600; margin: 6px 0 8px; }
+  .quiz .secenek { display: block; width: 100%; text-align: left; margin: 5px 0; padding: 8px 10px;
+    background: var(--panel2); font-size: 14px; }
+  .quiz .secenek:hover:not(:disabled) { border-color: var(--vurgu); }
+  .quiz .secenek.dogru { background: rgba(95,211,141,.16); border-color: #2f6b4a; color: var(--yesil); }
+  .quiz .secenek.yanlis { background: rgba(247,118,142,.14); border-color: #6b2f3c; color: var(--kirmizi); }
+  .quiz .geri { margin-top: 8px; font-size: 13.5px; line-height: 1.5; }
+  .quiz .geri.iyi { color: var(--yesil); }
+  .quiz .geri.kotu { color: var(--kirmizi); }
+  .quiz .alt { display: flex; gap: 8px; margin-top: 10px; }
+
+  /* Dil kartı: tek soru */
+  .kart-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .kart-ust h1 { margin: 0; }
+  .noktalar { display: flex; gap: 6px; }
+  .noktalar button { width: 28px; height: 28px; padding: 0; border-radius: 50%; font-size: 12px;
+    font-weight: 700; background: var(--panel2); color: var(--soluk); }
+  .noktalar button.bildi { background: rgba(95,211,141,.18); color: var(--yesil); border-color: #2f6b4a; }
+  .noktalar button.bilmedi { background: rgba(247,118,142,.16); color: var(--kirmizi); border-color: #6b2f3c; }
+  .noktalar button.simdi { outline: 2px solid var(--vurgu); outline-offset: 1px; }
+  .soru-kutu { margin-top: 16px; background: var(--panel); border: 1px solid var(--cizgi);
+    border-radius: 12px; padding: 18px 20px; }
+  .soru { font-size: 19px; font-weight: 600; line-height: 1.45; margin: 6px 0 14px; }
+  .soru code { font-size: 16px; }
+  .genis { width: 100%; padding: 12px; font-size: 15px; margin-top: 4px; }
+  .kisa { background: #18273d; border: 1px solid #2c4a75; border-radius: 10px; padding: 12px 14px;
+    font-size: 16px; line-height: 1.5; margin: 4px 0 14px; }
+  .kisa .baslik, .mulakat .baslik { display: block; font-size: 11.5px; letter-spacing: .6px;
+    text-transform: uppercase; color: var(--vurgu); margin-bottom: 4px; font-weight: 700; }
+  .gorsel { background: #11151d; border: 1px solid var(--cizgi); border-radius: 10px; padding: 10px;
+    margin: 0 0 14px; text-align: center; }
+  .gorsel img { max-width: 100%; height: auto; }
+  .madde { margin: 0 0 14px; padding-left: 20px; }
+  .madde li { margin: 5px 0; }
+  .mulakat { background: #1d1a2b; border-left: 3px solid var(--mor); border-radius: 0 10px 10px 0;
+    padding: 10px 14px; margin-bottom: 16px; font-style: italic; }
+  .mulakat .baslik { color: var(--mor); font-style: normal; }
+  .dugmeler { display: flex; gap: 10px; }
+  .dugmeler button { flex: 1; padding: 11px; font-size: 15px; font-weight: 600; }
+  .dugmeler .bildim { background: rgba(95,211,141,.14); border-color: #2f6b4a; color: var(--yesil); }
+  .dugmeler .bilemedim { background: rgba(247,118,142,.12); border-color: #6b2f3c; color: var(--kirmizi); }
+  .gezinme { display: flex; justify-content: space-between; margin-top: 12px; }
+  .kart-ozet { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--panel);
+    border: 1px solid var(--cizgi); }
+
+  /* Sağ: editör */
+  .editor { flex: 1; display: flex; min-height: 0; background: var(--zemin);
+    font: 14px/21px var(--kod); position: relative; }
+  .oluk { width: 48px; padding: 10px 8px 10px 0; text-align: right; color: #4b5468;
+    overflow: hidden; user-select: none; background: var(--panel); white-space: pre; }
+  .oluk .isaret { color: var(--kirmizi); font-weight: 700; }
+  .alan { position: relative; flex: 1; overflow: hidden; }
+  .alan pre, .alan textarea { position: absolute; inset: 0; margin: 0; padding: 10px 14px;
+    font: inherit; white-space: pre; tab-size: 4; border: none; overflow: auto; }
+  .alan pre { pointer-events: none; color: var(--yazi); }
+  /* Renkli katman ile yazdığın katman birebir aynı yazı tipini kullanmalı, yoksa imleç kayar */
+  .alan pre, .alan pre code, .alan textarea { font-family: var(--kod); font-size: 14px;
+    line-height: 21px; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+    letter-spacing: 0; }
+  .alan textarea { background: transparent; color: transparent; caret-color: #fff;
+    resize: none; outline: none; }
+  .alan textarea::selection { background: rgba(122,162,247,.35); color: transparent; }
+  .alan .satir-isik { position: absolute; left: 0; right: 0; height: 21px;
+    background: rgba(247,118,142,.16); pointer-events: none; display: none; }
+  .salt-okunur-not { position: absolute; right: 12px; top: 8px; z-index: 2; font: 12px "Segoe UI";
+    color: var(--sari); background: var(--panel2); padding: 2px 8px; border-radius: 10px; }
+  .k { color: var(--mor); } .t { color: var(--turkuaz); } .s { color: #9ece6a; }
+  .y { color: #5c6680; font-style: italic; } .n { color: #ff9e64; } .o { color: #e0af68; }
+
+  /* Sağ alt: çıktı */
+  .cikti-kutu { height: 34%; min-height: 120px; display: flex; flex-direction: column;
+    border-top: 1px solid var(--cizgi); background: var(--panel); }
+  .cikti-baslik { display: flex; align-items: center; gap: 10px; padding: 6px 12px;
+    font-size: 13px; color: var(--soluk); border-bottom: 1px solid var(--cizgi); }
+  .rozet { padding: 2px 10px; border-radius: 10px; font-weight: 700; font-size: 12.5px; }
+  .rozet.yesil { background: rgba(95,211,141,.15); color: var(--yesil); }
+  .rozet.kirmizi { background: rgba(247,118,142,.15); color: var(--kirmizi); }
+  .rozet.bekle { background: rgba(224,175,104,.15); color: var(--sari); }
+  .cikti { flex: 1; overflow: auto; margin: 0; padding: 8px 12px; font: 13px/19px var(--kod);
+    white-space: pre-wrap; }
+  .cikti .hata, .cikti .x { color: var(--kirmizi); }
+  .cikti .uyari { color: var(--sari); }
+  .cikti .iyi { color: var(--yesil); font-weight: 700; }
+  .cikti .bolum { color: var(--vurgu); }
+  .cikti .soluk { color: #5c6680; }
+  .cikti .tik { cursor: pointer; text-decoration: underline dotted; }
+  .cikti .tik:hover { background: rgba(247,118,142,.12); }
+</style>
+</head>
+<body>
+<header>
+  <h1>C++ <span>Patikası</span></h1>
+  <select id="odevSec" title="Ödev"></select>
+  <span class="gun" id="gunYazi"></span>
+  <button id="kaydetBtn" title="Ctrl+S">Kaydet</button>
+  <button id="calistirBtn" class="ana" title="Ctrl+Enter">▶ Çalıştır</button>
+  <span class="kisayol">Ctrl+S kaydet · Ctrl+Enter çalıştır · Ctrl+B görevi aç/kapa</span>
+  <span class="durum" id="durum"></span>
+</header>
+
+<main>
+  <section class="sol">
+    <div class="serit" id="serit" title="Görevi aç (Ctrl+B)">▶<span>Görev · Dil kartı</span></div>
+    <div class="sekmeler" id="solSekmeler"></div>
+    <div class="metin" id="solMetin"></div>
+  </section>
+  <div class="ayrac" id="ayrac" title="Sürükle"></div>
+  <section class="sag">
+    <div class="sekmeler" id="sagSekmeler"></div>
+    <div class="editor">
+      <div class="oluk" id="oluk"></div>
+      <div class="alan">
+        <div class="satir-isik" id="satirIsik"></div>
+        <pre aria-hidden="true"><code id="vurgu"></code></pre>
+        <textarea id="kod" spellcheck="false" autocomplete="off" autocapitalize="off"
+                  wrap="off"></textarea>
+      </div>
+    </div>
+    <div class="cikti-kutu">
+      <div class="cikti-baslik">Test çıktısı <span class="rozet" id="rozet" hidden></span>
+        <span id="ciktiNot" style="margin-left:auto">Kırmızı satıra tıklarsan ilgili satıra gider.</span></div>
+      <pre class="cikti" id="cikti"><span class="soluk">Kodunu yaz, sonra ▶ Çalıştır. İlk derleme 1-2 dakika sürebilir.</span></pre>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DOSYALAR = ["cozum.cpp", "cozum.hpp", "test.cpp"];
+
+let odev = null;           // sunucudan gelen ödev içeriği
+let tampon = {};           // dosya adı -> editördeki metin
+let kayitli = {};          // dosya adı -> diskteki metin
+let etkinDosya = "cozum.cpp";
+let etkinSol = "gorev";
+let calisiyor = false;
+
+// ---------- Markdown (yalnız GOREV.md ve kartlarda kullanılan kadarı) ----------
+function kacis(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function satirIci(s) {
+  // Kod parçalarını yer tutucuya al, kalanı kaçışla + kalınla, sonra kodu geri koy
+  const kodlar = [];
+  const yerli = s.replace(/`([^`]+)`/g, (_, k) => { kodlar.push(k); return `\u0000${kodlar.length - 1}\u0000`; });
+  return kacis(yerli)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => "<code>" + kacis(kodlar[+i]) + "</code>");
+}
+function markdown(md) {
+  const satirlar = md.replace(/\r/g, "").split("\n");
+  let html = "", i = 0, paragraf = [];
+  const paragrafBitir = () => { if (paragraf.length) { html += "<p>" + paragraf.map(satirIci).join(" ") + "</p>"; paragraf = []; } };
+  while (i < satirlar.length) {
+    const s = satirlar[i];
+    if (/^```/.test(s)) {
+      paragrafBitir(); const kod = []; i++;
+      while (i < satirlar.length && !/^```/.test(satirlar[i])) kod.push(satirlar[i++]);
+      i++; html += "<pre><code>" + vurgula(kod.join("\n")) + "</code></pre>"; continue;
+    }
+    if (/^<details/.test(s.trim())) {
+      // Ham HTML blok: </details> gelene kadar olduğu gibi (satırlar <br> ile)
+      paragrafBitir(); const blok = [s];
+      while (!/<\/details>/.test(blok[blok.length - 1]) && i + 1 < satirlar.length) blok.push(satirlar[++i]);
+      i++; html += blok.join("<br>").replace(/<br><\/details>/, "</details>").replace(/<\/summary><br>/, "</summary>"); continue;
+    }
+    const b = s.match(/^(#{1,3})\s+(.*)$/);
+    if (b) { paragrafBitir(); html += `<h${b[1].length}>${satirIci(b[2])}</h${b[1].length}>`; i++; continue; }
+    if (/^---+\s*$/.test(s)) { paragrafBitir(); html += "<hr>"; i++; continue; }
+    if (/^\|/.test(s)) {
+      paragrafBitir(); const tablo = [];
+      while (i < satirlar.length && /^\|/.test(satirlar[i])) tablo.push(satirlar[i++]);
+      const hucre = (t) => t.trim().replace(/^\||\|$/g, "").split("|").map((h) => h.trim());
+      html += "<table><tr>" + hucre(tablo[0]).map((h) => "<th>" + satirIci(h) + "</th>").join("") + "</tr>";
+      tablo.slice(2).forEach((t) => { html += "<tr>" + hucre(t).map((h) => "<td>" + satirIci(h) + "</td>").join("") + "</tr>"; });
+      html += "</table>"; continue;
+    }
+    if (/^>\s?/.test(s)) {
+      paragrafBitir(); const al = [];
+      while (i < satirlar.length && /^>\s?/.test(satirlar[i])) al.push(satirlar[i++].replace(/^>\s?/, ""));
+      html += "<blockquote>" + al.map(satirIci).join(" ") + "</blockquote>"; continue;
+    }
+    if (/^(\s*[-*]|\s*\d+\.)\s+/.test(s)) {
+      paragrafBitir(); const sirali = /^\s*\d+\./.test(s); const ogeler = [];
+      while (i < satirlar.length && (/^(\s*[-*]|\s*\d+\.)\s+/.test(satirlar[i]) || /^\s{2,}\S/.test(satirlar[i]))) {
+        const t = satirlar[i++];
+        if (/^(\s*[-*]|\s*\d+\.)\s+/.test(t)) ogeler.push(t.replace(/^(\s*[-*]|\s*\d+\.)\s+/, ""));
+        else ogeler[ogeler.length - 1] += " " + t.trim();
+      }
+      const e = sirali ? "ol" : "ul";
+      html += `<${e}>` + ogeler.map((o) => "<li>" + satirIci(o) + "</li>").join("") + `</${e}>`; continue;
+    }
+    if (!s.trim()) { paragrafBitir(); i++; continue; }
+    paragraf.push(s); i++;
+  }
+  paragrafBitir();
+  return html;
+}
+
+// ---------- C++ sözdizimi renklendirme ----------
+const ANAHTAR = new Set(("if else for while do return break continue switch case default class struct public private " +
+  "protected virtual override final const constexpr static inline explicit namespace using template typename new delete " +
+  "this true false nullptr try catch throw noexcept auto operator sizeof static_cast reinterpret_cast const_cast " +
+  "dynamic_cast enum friend mutable typedef volatile").split(" "));
+const TURLER = new Set(("int double float char bool void long short unsigned signed size_t uint8_t int8_t uint16_t " +
+  "int16_t uint32_t int32_t uint64_t int64_t std string vector array map unordered_map unique_ptr shared_ptr " +
+  "make_unique make_shared move").split(" "));
+function vurgula(kod) {
+  const desen = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[^\n]*)|(\b\d+(?:\.\d+)?(?:[eE][-+]?\d+)?[uUlLfF]*\b)|([A-Za-z_]\w*)/gm;
+  let son = 0, cikti = "", m;
+  while ((m = desen.exec(kod))) {
+    cikti += kacis(kod.slice(son, m.index));
+    const p = kacis(m[0]);
+    if (m[1]) cikti += `<span class="y">${p}</span>`;
+    else if (m[2]) cikti += `<span class="s">${p}</span>`;
+    else if (m[3]) cikti += `<span class="o">${p}</span>`;
+    else if (m[4]) cikti += `<span class="n">${p}</span>`;
+    else if (ANAHTAR.has(m[0])) cikti += `<span class="k">${p}</span>`;
+    else if (TURLER.has(m[0])) cikti += `<span class="t">${p}</span>`;
+    else cikti += p;
+    son = desen.lastIndex;
+  }
+  return cikti + kacis(kod.slice(son));
+}
+
+// ---------- Editör ----------
+const kodAlan = $("kod"), vurguAlan = $("vurgu"), oluk = $("oluk");
+let isaretliSatir = null;
+
+function editoruCiz() {
+  const metin = kodAlan.value;
+  vurguAlan.innerHTML = vurgula(metin) + "\n";
+  const n = metin.split("\n").length;
+  let numaralar = "";
+  for (let i = 1; i <= n; i++) numaralar += (i === isaretliSatir ? `<span class="isaret">${i}</span>` : i) + "\n";
+  oluk.innerHTML = numaralar;
+  kaydirmayiEsle();
+}
+function kaydirmayiEsle() {
+  vurguAlan.parentElement.scrollTop = kodAlan.scrollTop;
+  vurguAlan.parentElement.scrollLeft = kodAlan.scrollLeft;
+  oluk.scrollTop = kodAlan.scrollTop;
+  const isik = $("satirIsik");
+  if (isaretliSatir) {
+    isik.style.display = "block";
+    isik.style.top = (10 + (isaretliSatir - 1) * 21 - kodAlan.scrollTop) + "px";
+  } else isik.style.display = "none";
+}
+kodAlan.addEventListener("scroll", kaydirmayiEsle);
+kodAlan.addEventListener("input", () => {
+  if (salt_okunur()) return;
+  tampon[etkinDosya] = kodAlan.value;
+  isaretliSatir = null;
+  editoruCiz(); sekmeleriCiz();
+});
+function salt_okunur() { return !DOSYALAR.includes(etkinDosya); }
+
+function ekle(metin) { document.execCommand("insertText", false, metin); }  // geri alma geçmişi korunur
+kodAlan.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); kaydetTiklandi(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); calistirTiklandi(); return; }
+  if (salt_okunur()) return;
+  const deger = kodAlan.value, bas = kodAlan.selectionStart, son = kodAlan.selectionEnd;
+  const satirBasi = deger.lastIndexOf("\n", bas - 1) + 1;
+  const satir = deger.slice(satirBasi, bas);
+  if (e.key === "Tab") {
+    e.preventDefault();
+    if (e.shiftKey) {
+      const bosluk = deger.slice(satirBasi).match(/^ {1,4}/);
+      if (bosluk) { kodAlan.setSelectionRange(satirBasi, satirBasi + bosluk[0].length); ekle(""); }
+    } else if (bas === son) ekle("    ");
+    else {  // seçili satırların hepsini girintile
+      const blokSon = deger.indexOf("\n", son - 1) === -1 ? deger.length : deger.indexOf("\n", son - 1);
+      const blok = deger.slice(satirBasi, blokSon);
+      kodAlan.setSelectionRange(satirBasi, blokSon);
+      ekle(blok.split("\n").map((l) => "    " + l).join("\n"));
+    }
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    const girinti = satir.match(/^\s*/)[0];
+    const acik = /\{\s*$/.test(satir);
+    const sonraki = deger.slice(son, son + 1);
+    if (acik && sonraki === "}") {
+      ekle("\n" + girinti + "    \n" + girinti);
+      kodAlan.setSelectionRange(bas + girinti.length + 5, bas + girinti.length + 5);
+    } else ekle("\n" + girinti + (acik ? "    " : ""));
+  }
+});
+// "}" boş girintili satıra yazılınca bir kademe geri çek (klavye düzeninden bağımsız: beforeinput)
+let geriCekiyor = false;
+kodAlan.addEventListener("beforeinput", (e) => {
+  if (geriCekiyor || salt_okunur() || e.inputType !== "insertText" || e.data !== "}") return;
+  const deger = kodAlan.value, bas = kodAlan.selectionStart;
+  if (bas !== kodAlan.selectionEnd) return;
+  const satirBasi = deger.lastIndexOf("\n", bas - 1) + 1;
+  if (!/^ +$/.test(deger.slice(satirBasi, bas))) return;
+  e.preventDefault();
+  geriCekiyor = true;
+  kodAlan.setSelectionRange(Math.max(satirBasi, bas - 4), bas); ekle("}");
+  geriCekiyor = false;
+});
+
+function satiraGit(dosya, no) {
+  dosyaSec(dosya);
+  const satirlar = kodAlan.value.split("\n");
+  let konum = 0;
+  for (let i = 0; i < no - 1 && i < satirlar.length; i++) konum += satirlar[i].length + 1;
+  isaretliSatir = no;
+  kodAlan.focus();
+  kodAlan.setSelectionRange(konum, konum + (satirlar[no - 1] || "").length);
+  kodAlan.scrollTop = Math.max(0, (no - 6) * 21);
+  editoruCiz();
+}
+
+// ---------- Sekmeler ----------
+function sekmeleriCiz() {
+  const sag = $("sagSekmeler"); sag.innerHTML = "";
+  const hepsi = [...DOSYALAR, ...Object.keys(odev ? odev.yardimcilar : {})];
+  hepsi.forEach((ad) => {
+    const b = document.createElement("button");
+    b.className = "sekme" + (ad === etkinDosya ? " etkin" : "");
+    const degisti = DOSYALAR.includes(ad) && tampon[ad] !== kayitli[ad];
+    b.innerHTML = kacis(ad) + (DOSYALAR.includes(ad) ? "" : " 🔒") + (degisti ? '<span class="nokta">●</span>' : "");
+    b.title = ad === "cozum.cpp" ? "Kodunu buraya yazıyorsun" :
+              ad === "test.cpp" ? "Testler (Zorlu ekte kendi kontrollerini ekleyeceksin)" :
+              ad === "cozum.hpp" ? "Fonksiyonların tarifi" : "Hazır başlık (salt okunur)";
+    b.onclick = () => dosyaSec(ad);
+    sag.appendChild(b);
+  });
+  const sol = $("solSekmeler"); sol.innerHTML = "";
+  const kz = odev ? kazanimSayisi(odev.no) : null;
+  [["gorev", "Görev"], ["kazanim", `Kazanımlar${kz ? ` ${kz[0]}/${kz[1]}` : ""}`],
+   ["kart", `Dil kartı ${odev ? odev.kart_no : ""}${kartSayaci()}`], ["patika", "Patika"]].forEach(([k, ad]) => {
+    const b = document.createElement("button");
+    b.className = "sekme" + (k === etkinSol ? " etkin" : "");
+    b.textContent = ad; b.onclick = () => { etkinSol = k; solCiz(); sekmeleriCiz(); };
+    sol.appendChild(b);
+  });
+  const kapat = document.createElement("button");
+  kapat.className = "kapat"; kapat.textContent = "◀ Gizle"; kapat.title = "Görevi gizle (Ctrl+B)";
+  kapat.onclick = () => gorevPaneli(false);
+  sol.appendChild(kapat);
+}
+function dosyaSec(ad) {
+  etkinDosya = ad; isaretliSatir = null;
+  const ro = salt_okunur();
+  kodAlan.value = ro ? odev.yardimcilar[ad] : tampon[ad];
+  kodAlan.readOnly = ro;
+  document.querySelector(".salt-okunur-not")?.remove();
+  if (ro) {
+    const n = document.createElement("div"); n.className = "salt-okunur-not";
+    n.textContent = "hazır dosya · salt okunur"; document.querySelector(".alan").appendChild(n);
+  }
+  kodAlan.scrollTop = 0; editoruCiz(); sekmeleriCiz();
+}
+function solCiz() {
+  const alan = $("solMetin");
+  if (etkinSol === "kazanim") kazanimCiz(alan);
+  else if (etkinSol === "patika") patikaCiz(alan);
+  else if (etkinSol === "kart") kartCiz(alan);
+  else alan.innerHTML = markdown(odev.gorev);
+  alan.scrollTop = 0;
+}
+
+// ---------- Dil kartı: tek seferde tek soru ----------
+let kartSira = 0, kartAcik = false;
+function kartSonuclari() { return (odev && odev.kart_sonuc && odev.kart_sonuc.sonuc) || {}; }
+function kartSayaci() {
+  if (!odev || !odev.kart) return "";
+  const s = kartSonuclari(), n = odev.kart.sorular.length;
+  const bildi = Object.values(s).filter(Boolean).length;
+  return Object.keys(s).length ? ` · ${bildi}/${n}` : "";
+}
+function kartBasaAl() {
+  const s = kartSonuclari(), n = odev.kart ? odev.kart.sorular.length : 0;
+  kartSira = 0;
+  for (let i = 0; i < n; i++) if (!(String(i) in s)) { kartSira = i; break; }
+  kartAcik = false;
+}
+function kartCiz(alan) {
+  const k = odev.kart;
+  if (!k) { alan.innerHTML = '<p class="bos">Bu ödev için dil kartı henüz hazır değil.</p>'; return; }
+  const s = kartSonuclari(), n = k.sorular.length, q = k.sorular[kartSira];
+  const noktalar = k.sorular.map((_, i) => {
+    const d = String(i) in s ? (s[i] ? "bildi" : "bilmedi") : "";
+    return `<button class="${d} ${i === kartSira ? "simdi" : ""}" data-i="${i}" title="Soru ${i + 1}">${i + 1}</button>`;
+  }).join("");
+  let govde = `<div class="kucuk">Soru ${kartSira + 1} / ${n}</div><div class="soru">${satirIci(q.soru)}</div>`;
+  if (!kartAcik) {
+    govde += `<p class="kucuk">Önce cevabı <b>sesli</b> söyle, tahtaya anlatır gibi. Hazır olunca aç.</p>
+      <button class="ana genis" id="kartGoster">Cevabı göster</button>`;
+  } else {
+    govde += `<div class="kisa"><span class="baslik">Kısaca</span>${satirIci(q.kisa)}</div>`;
+    if (q.gorsel) govde += `<div class="gorsel"><img src="/gorsel/${q.gorsel}.svg" alt=""></div>`;
+    if (q.tablo) govde += `<table>${q.tablo.map((r, i) => "<tr>" + r.map((h) =>
+      (i ? "<td>" : "<th>") + satirIci(h) + (i ? "</td>" : "</th>")).join("") + "</tr>").join("")}</table>`;
+    if (q.kod) govde += `<pre><code>${vurgula(q.kod)}</code></pre>`;
+    if (q.maddeler && q.maddeler.length) govde += `<ul class="madde">${q.maddeler.map((m) => "<li>" + satirIci(m) + "</li>").join("")}</ul>`;
+    govde += `<div class="mulakat"><span class="baslik">Mülakatta tek cümle</span>${satirIci(q.mulakatta)}</div>
+      <div class="kucuk" style="margin-bottom:8px">Cevabın buna yakın mıydı?</div>
+      <div class="dugmeler"><button class="bildim" id="kartBildim">✓ Bildim</button>
+      <button class="bilemedim" id="kartBilemedim">✗ Bilemedim</button></div>`;
+  }
+  const cevaplanan = Object.keys(s).length, bildi = Object.values(s).filter(Boolean).length;
+  let ozet = "";
+  if (cevaplanan === n) {
+    const tekrar = k.sorular.map((_, i) => i).filter((i) => !s[i]).map((i) => i + 1);
+    ozet = `<div class="kart-ozet"><b>${bildi}/${n} bildin.</b> ${tekrar.length
+      ? `Yarın ısınmada tekrar: soru ${tekrar.join(", ")}.` : "Hepsi tamam!"}
+      <button id="kartSifirla" style="float:right">Baştan çöz</button></div>`;
+  }
+  alan.innerHTML = `
+    <div class="kart-ust"><h1>Dil kartı ${k.no}</h1><div class="noktalar">${noktalar}</div></div>
+    <div class="kucuk">${kacis(k.konu)} · Ödev ${k.odevler.map((o) => String(o).padStart(2, "0")).join(" + ")}</div>
+    ${ozet}
+    <div class="soru-kutu">${govde}</div>
+    <div class="gezinme"><button id="kartOnceki" ${kartSira === 0 ? "disabled" : ""}>← Önceki</button>
+      <button id="kartSonraki" ${kartSira === n - 1 ? "disabled" : ""}>Sonraki →</button></div>`;
+  alan.querySelectorAll(".noktalar button").forEach((b) => b.onclick = () => { kartSira = +b.dataset.i; kartAcik = false; kartCiz(alan); });
+  if ($("kartGoster")) $("kartGoster").onclick = () => { kartAcik = true; kartCiz(alan); };
+  if ($("kartBildim")) $("kartBildim").onclick = () => kartIsaretle(true);
+  if ($("kartBilemedim")) $("kartBilemedim").onclick = () => kartIsaretle(false);
+  $("kartOnceki").onclick = () => { kartSira--; kartAcik = false; kartCiz(alan); };
+  $("kartSonraki").onclick = () => { kartSira++; kartAcik = false; kartCiz(alan); };
+  if ($("kartSifirla")) $("kartSifirla").onclick = () => kartKaydet({}, 0);
+}
+async function kartIsaretle(bildi) {
+  const s = { ...kartSonuclari(), [kartSira]: bildi };
+  const n = odev.kart.sorular.length;
+  let sonraki = kartSira;
+  for (let j = 1; j <= n; j++) { const i = (kartSira + j) % n; if (!(String(i) in s)) { sonraki = i; break; } }
+  await kartKaydet(s, sonraki);
+}
+async function kartKaydet(sonuc, sonraki) {
+  try {
+    odev.kart_sonuc = await istek(`/api/kart/${odev.kart_no}/sonuc`, { sonuc });
+    kartSira = sonraki; kartAcik = false;
+    const alan = $("solMetin"); kartCiz(alan); alan.scrollTop = 0; sekmeleriCiz();
+  } catch (e) { durum("Kart sonucu kaydedilemedi: " + e.message); }
+}
+
+// ---------- Kazanımlar ----------
+let patikaVeri = { kazanimlar: {}, ilerleme: {}, hazir: {} };
+function ilerlemesi(no) { return patikaVeri.ilerleme[no] || {}; }
+function kazanimSayisi(no) {
+  const k = (patikaVeri.kazanimlar[no] || {}).kazanimlar || [];
+  return k.length ? [(ilerlemesi(no).isaretli || []).length, k.length] : null;
+}
+function tarih(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) + " " +
+         d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+}
+function cubuk(oran) { return `<div class="cubuk"><div style="width:${Math.round(oran * 100)}%"></div></div>`; }
+
+function kazanimCiz(alan) {
+  const no = odev.no, k = patikaVeri.kazanimlar[no] || { kazanimlar: [] };
+  const il = ilerlemesi(no), isaretli = new Set(il.isaretli || []);
+  const test = il.yesil
+    ? `<span class="etiket yesil">✓ Testler yeşil · ${tarih(il.yesil)}</span>`
+    : il.son_sonuc ? `<span class="etiket kirmizi">Testler: ${kacis(il.son_sonuc)}</span>`
+    : `<span class="etiket">Testler henüz çalıştırılmadı</span>`;
+  const n = k.kazanimlar.length;
+  alan.innerHTML = `
+    <h1>Ödev ${no} · kazanımlar</h1>
+    <div class="kucuk">Gün ${k.gun || odev.gun} · ${kacis(k.konu || "")}</div>
+    <div class="durumkutu">${test}<span class="etiket">${isaretli.size}/${n} kazanım</span></div>
+    ${cubuk(n ? isaretli.size / n : 0)}
+    <p class="kucuk">Bir kazanımı <b>yalnızca koda bakmadan</b> yazabiliyor ya da sesli anlatabiliyorsan
+      işaretle. İşaretlemeden önce 3–4 satırlık bir kod sorusu çıkar; doğru bilince tik konur.</p>
+    <ul class="kazanim-liste">${k.kazanimlar.map((t, i) => `
+      <li><label><input type="checkbox" data-i="${i}" ${isaretli.has(i) ? "checked" : ""}>
+        <span class="${isaretli.has(i) ? "tamam" : ""}">${satirIci(t)}</span></label>
+        ${acikQuiz === i ? quizHtml(i) : ""}</li>`).join("")}</ul>
+    <h3>Takıldığım yer / notlarım</h3>
+    <textarea class="not-alan" id="notAlan" placeholder="Örn. static_cast'i nereye koyacağımı karıştırdım...">${kacis(il.not || "")}</textarea>
+    <div class="kucuk" id="notDurum">Notlar kendiliğinden kaydedilir. Ben de buradan nerede takıldığını görebilirim.</div>`;
+  alan.querySelectorAll("input[type=checkbox]").forEach((cb) => cb.onchange = () => {
+    const i = +cb.dataset.i, q = (odev.quiz || [])[i];
+    if (cb.checked && q) {          // tik koymadan önce kod sorusu
+      cb.checked = false;
+      acikQuiz = acikQuiz === i ? null : i; quizDurum = { secilen: null, sira: karistir(q.secenekler.length) };
+      kazanimCiz(alan); return;
+    }
+    if (acikQuiz === i) acikQuiz = null;
+    ilerlemeKaydet();
+  });
+  quizBagla(alan);
+  let zaman = null;
+  $("notAlan").oninput = () => { clearTimeout(zaman); zaman = setTimeout(() => ilerlemeKaydet(true), 700); };
+}
+
+// ---------- Kazanım quizi: tik koymadan önce 3-4 satırlık kod sorusu ----------
+let acikQuiz = null, quizDurum = null;
+function karistir(n) {
+  const a = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function quizHtml(i) {
+  const q = odev.quiz[i], d = quizDurum, bitti = d.secilen === q.dogru;
+  const secenekler = d.sira.map((s) => {
+    let sinif = "";
+    if (d.secilen !== null && s === d.secilen) sinif = s === q.dogru ? "dogru" : "yanlis";
+    if (bitti && s === q.dogru) sinif = "dogru";
+    return `<button class="secenek ${sinif}" data-s="${s}" ${bitti ? "disabled" : ""}>${satirIci(q.secenekler[s])}</button>`;
+  }).join("");
+  let geri = "";
+  if (d.secilen !== null) geri = bitti
+    ? `<div class="geri iyi">✓ Doğru. ${satirIci(q.aciklama)}</div>`
+    : `<div class="geri kotu">✗ Olmadı. Kodu satır satır, kâğıtta izleyerek bir daha dene.</div>`;
+  return `<div class="quiz" data-i="${i}">
+    <span class="baslik">Tik koymadan önce · kod sorusu</span>
+    <pre><code>${vurgula(q.kod)}</code></pre>
+    <div class="qsoru">${satirIci(q.soru)}</div>${secenekler}${geri}
+    <div class="alt">${bitti ? '<button class="ana" id="quizTik">✓ İşaretle</button>' : ""}
+      <button id="quizKapat">${bitti ? "Şimdilik işaretleme" : "Vazgeç"}</button></div></div>`;
+}
+function quizBagla(alan) {
+  if (acikQuiz === null) return;
+  const i = acikQuiz, q = odev.quiz[i];
+  alan.querySelectorAll(".quiz .secenek").forEach((b) => b.onclick = (e) => {
+    e.preventDefault();
+    quizDurum.secilen = +b.dataset.s;
+    if (quizDurum.secilen !== q.dogru) quizDurum.yanlis = (quizDurum.yanlis || 0) + 1;
+    const k = alan.scrollTop; kazanimCiz(alan); alan.scrollTop = k;
+  });
+  if ($("quizKapat")) $("quizKapat").onclick = () => { acikQuiz = null; const k = alan.scrollTop; kazanimCiz(alan); alan.scrollTop = k; };
+  if ($("quizTik")) $("quizTik").onclick = () => {
+    acikQuiz = null;
+    alan.querySelector(`input[type=checkbox][data-i="${i}"]`).checked = true;
+    ilerlemeKaydet();
+  };
+}
+
+async function ilerlemeKaydet(yalnizNot) {
+  const alan = $("solMetin");
+  const isaretli = [...alan.querySelectorAll("input[type=checkbox]")].filter((c) => c.checked).map((c) => +c.dataset.i);
+  const notu = $("notAlan") ? $("notAlan").value : "";
+  try {
+    patikaVeri.ilerleme[odev.no] = await istek(`/api/odev/${odev.no}/ilerleme`, { isaretli, not: notu });
+    if (yalnizNot) { $("notDurum").textContent = "Not kaydedildi · " + new Date().toLocaleTimeString("tr-TR"); return; }
+    const kaydirma = alan.scrollTop; kazanimCiz(alan); alan.scrollTop = kaydirma; sekmeleriCiz();
+  } catch (e) { durum("İlerleme kaydedilemedi: " + e.message); }
+}
+
+// ---------- Patika: bütün ödevler ----------
+function patikaCiz(alan) {
+  const nolar = Object.keys(patikaVeri.kazanimlar).sort();
+  let yesil = 0, kTop = 0, kIsaret = 0;
+  nolar.forEach((no) => {
+    if (ilerlemesi(no).yesil) yesil++;
+    kTop += patikaVeri.kazanimlar[no].kazanimlar.length;
+    kIsaret += (ilerlemesi(no).isaretli || []).length;
+  });
+  let satirlar = "", oncekiGun = 0;
+  nolar.forEach((no) => {
+    const k = patikaVeri.kazanimlar[no], il = ilerlemesi(no), hazir = no in patikaVeri.hazir;
+    const n = k.kazanimlar.length, m = (il.isaretli || []).length;
+    const test = il.yesil ? '<span style="color:var(--yesil)">✓</span>'
+               : il.son_sonuc ? `<span style="color:var(--kirmizi)">${kacis(il.son_sonuc)}</span>` : "–";
+    satirlar += `<tr class="${hazir ? "hazir" : "yok"} ${odev && no === odev.no ? "secili" : ""}" data-no="${no}">
+      <td class="gunhucre">${k.gun !== oncekiGun ? "Gün " + k.gun : ""}</td>
+      <td>${no}</td><td>${kacis(k.konu)}${hazir ? "" : ' <span class="kucuk">(hazırlanacak)</span>'}</td>
+      <td style="text-align:center">${test}</td>
+      <td style="min-width:90px">${m}/${n}${cubuk(n ? m / n : 0)}</td></tr>`;
+    oncekiGun = k.gun;
+  });
+  alan.innerHTML = `
+    <h1>Patika · genel durum</h1>
+    <div class="ozet">
+      <div><span class="kucuk">Testleri yeşil ödev</span><b>${yesil} / ${nolar.length}</b>${cubuk(yesil / (nolar.length || 1))}</div>
+      <div><span class="kucuk">İşaretlenen kazanım</span><b>${kIsaret} / ${kTop}</b>${cubuk(kIsaret / (kTop || 1))}</div>
+    </div>
+    <p class="kucuk">Bir satıra tıklarsan o ödeve geçersin. Gri olanlar henüz hazırlanmadı.</p>
+    <table class="patika"><tr><th>Gün</th><th>Ödev</th><th>Konu</th><th>Test</th><th>Kazanım</th></tr>${satirlar}</table>`;
+  alan.querySelectorAll("tr.hazir").forEach((tr) => tr.onclick = async () => {
+    $("odevSec").value = tr.dataset.no; await odevYukle(tr.dataset.no); etkinSol = "kazanim"; solCiz(); sekmeleriCiz();
+  });
+}
+async function patikaYukle() {
+  try { patikaVeri = await istek("/api/patika"); }
+  catch (e) { durum("Kazanımlar yüklenemedi: sunucuyu kapatıp (Ctrl+C) yeniden başlat."); }
+}
+
+// ---------- Sunucu ----------
+async function istek(yol, govde) {
+  const ayar = govde ? { method: "POST", headers: { "Content-Type": "application/json", "X-Patika": "1" },
+                         body: JSON.stringify(govde) } : {};
+  const c = await fetch(yol, ayar);
+  const j = await c.json();
+  if (!c.ok) throw new Error(j.hata || c.statusText);
+  return j;
+}
+function degisenler() {
+  const d = {};
+  DOSYALAR.forEach((ad) => { if (tampon[ad] !== kayitli[ad]) d[ad] = tampon[ad]; });
+  return d;
+}
+function durum(yazi) { $("durum").textContent = yazi; }
+
+async function odevYukle(no) {
+  if (odev && Object.keys(degisenler()).length) await kaydetTiklandi();
+  odev = await istek("/api/odev/" + no);
+  patikaVeri.ilerleme[no] = odev.ilerleme || {};
+  tampon = { ...odev.dosyalar }; kayitli = { ...odev.dosyalar };
+  $("gunYazi").textContent = `Gün ${odev.gun}`;
+  localStorage.setItem("patika-son", no);
+  etkinSol = "gorev"; kartBasaAl(); acikQuiz = null; solCiz(); dosyaSec("cozum.cpp");
+  $("cikti").innerHTML = '<span class="soluk">Kodunu yaz, sonra ▶ Çalıştır.</span>';
+  $("rozet").hidden = true;
+  durum("");
+}
+
+async function kaydetTiklandi() {
+  const d = degisenler();
+  if (!Object.keys(d).length) { durum("Kaydedilecek değişiklik yok"); return; }
+  try {
+    await istek(`/api/odev/${odev.no}/kaydet`, { dosyalar: d });
+    Object.assign(kayitli, d); sekmeleriCiz();
+    durum("Kaydedildi · " + new Date().toLocaleTimeString("tr-TR"));
+  } catch (e) { durum("Kaydedilemedi: " + e.message); }
+}
+
+async function calistirTiklandi() {
+  if (calisiyor) return;
+  calisiyor = true;
+  $("calistirBtn").disabled = true; $("kaydetBtn").disabled = true;
+  const rozet = $("rozet"); rozet.hidden = false; rozet.className = "rozet bekle"; rozet.textContent = "derleniyor…";
+  $("cikti").innerHTML = '<span class="soluk">Derleniyor ve test ediliyor…</span>';
+  const d = degisenler();
+  try {
+    const s = await istek(`/api/odev/${odev.no}/calistir`, { dosyalar: d });
+    Object.assign(kayitli, d);
+    if (s.ilerleme) patikaVeri.ilerleme[odev.no] = s.ilerleme;
+    sekmeleriCiz();
+    ciktiyiGoster(s.cikti, s.kod);
+    if (etkinSol === "kazanim" || etkinSol === "patika") solCiz();
+  } catch (e) {
+    $("cikti").textContent = "Çalıştırılamadı: " + e.message;
+    rozet.className = "rozet kirmizi"; rozet.textContent = "hata";
+  }
+  calisiyor = false;
+  $("calistirBtn").disabled = false; $("kaydetBtn").disabled = false;
+  durum("Son çalıştırma · " + new Date().toLocaleTimeString("tr-TR"));
+}
+
+function ciktiyiGoster(metin, kod) {
+  const kutu = $("cikti"); kutu.innerHTML = "";
+  const gurultu = /Building Custom Rule|\.vcxproj ->|^\s*$|MSB8029|Checking Build System|^\s*(cozum|test)\.cpp\s*$/;
+  let gecen = null, derlemeHatasi = false;
+  metin.replace(/\r/g, "").split("\n").forEach((satir) => {
+    if (gurultu.test(satir)) return;
+    const el = document.createElement("div");
+    let tik = null;
+    const derleme = satir.match(/([\w.]+\.(?:cpp|hpp))\((\d+)(?:,\d+)?\):\s*(error|warning)/);
+    const test = satir.match(/\[X\].*?([\w.]+\.(?:cpp|hpp)):(\d+)/);
+    if (derleme) {
+      const tur = derleme[3] === "error" ? "hata" : "uyari";
+      if (tur === "hata") derlemeHatasi = true;
+      el.className = tur;
+      el.textContent = sadeHata(satir);
+      tik = [derleme[1], +derleme[2]];
+    } else if (test) {
+      el.className = "x"; el.textContent = satir.replace(/[A-Za-z]:\\[^\s]*\\/, ""); tik = [test[1], +test[2]];
+    } else if (/YEŞİL/.test(satir)) { el.className = "iyi"; el.textContent = satir; }
+    else if (/KIRMIZI|Derleme hatası|error/i.test(satir)) { el.className = "hata"; el.textContent = satir; }
+    else if (/^- /.test(satir) || /^== /.test(satir)) { el.className = "bolum"; el.textContent = satir; }
+    else el.textContent = satir;
+    if (tik && DOSYALAR.includes(tik[0])) {
+      el.classList.add("tik"); el.title = `${tik[0]} satır ${tik[1]}'e git`;
+      el.onclick = () => satiraGit(tik[0], tik[1]);
+    }
+    const g = satir.match(/(\d+)\/(\d+) kontrol geçti/); if (g) gecen = g;
+    kutu.appendChild(el);
+  });
+  const rozet = $("rozet");
+  if (kod === 0) {
+    rozet.className = "rozet yesil"; rozet.textContent = `YEŞİL ${gecen ? gecen[1] + "/" + gecen[2] : ""}`;
+    listeyiDoldur(odev.no);
+  } else if (derlemeHatasi || !gecen) {
+    rozet.className = "rozet kirmizi"; rozet.textContent = "derleme hatası";
+  } else {
+    rozet.className = "rozet kirmizi"; rozet.textContent = `KIRMIZI ${gecen[1]}/${gecen[2]}`;
+  }
+  kutu.scrollTop = 0;
+}
+// "C:\...\cozum.cpp(12,5): error C2065: ... [C:\...\odev01.vcxproj]" -> "cozum.cpp satır 12: error C2065: ..."
+function sadeHata(s) {
+  return s.replace(/\s*\[[^\]]*\.vcxproj\]\s*$/, "")
+          .replace(/^.*?([\w.]+\.(?:cpp|hpp))\((\d+)(?:,\d+)?\):\s*/, "$1 satır $2: ");
+}
+
+// ---------- Ödev listesi ----------
+let liste = [];
+function listeyiDoldur(secili) {
+  const sec = $("odevSec"); sec.innerHTML = "";
+  liste.forEach((o) => {
+    const op = document.createElement("option");
+    op.value = o.no; op.textContent = (ilerlemesi(o.no).yesil ? "✓ " : "   ") + o.baslik;
+    sec.appendChild(op);
+  });
+  sec.value = secili;
+}
+
+// Görev panelini aç / kapa (durum hatırlanır)
+function gorevPaneli(acik) {
+  document.querySelector("main").classList.toggle("kapali", !acik);
+  localStorage.setItem("patika-gorev-kapali", acik ? "0" : "1");
+}
+$("serit").onclick = () => gorevPaneli(true);
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
+    e.preventDefault();
+    gorevPaneli(document.querySelector("main").classList.contains("kapali"));
+  }
+});
+gorevPaneli(localStorage.getItem("patika-gorev-kapali") !== "1");
+
+$("odevSec").onchange = (e) => odevYukle(e.target.value);
+$("kaydetBtn").onclick = kaydetTiklandi;
+$("calistirBtn").onclick = calistirTiklandi;
+document.addEventListener("keydown", (e) => {
+  if (e.target === kodAlan) return;
+  if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); kaydetTiklandi(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); calistirTiklandi(); }
+});
+window.addEventListener("beforeunload", (e) => {
+  if (odev && Object.keys(degisenler()).length) { e.preventDefault(); e.returnValue = ""; }
+});
+
+// Sol/sağ panel genişliği sürüklenebilir
+$("ayrac").addEventListener("mousedown", (e) => {
+  e.preventDefault();
+  const tasi = (m) => {
+    const oran = Math.min(70, Math.max(25, (m.clientX / window.innerWidth) * 100));
+    document.querySelector("main").style.gridTemplateColumns = `${oran}% 6px 1fr`;
+  };
+  const birak = () => { document.removeEventListener("mousemove", tasi); document.removeEventListener("mouseup", birak); };
+  document.addEventListener("mousemove", tasi); document.addEventListener("mouseup", birak);
+});
+
+(async () => {
+  liste = await istek("/api/odevler");
+  await patikaYukle();
+  const son = localStorage.getItem("patika-son");
+  const ilk = liste.some((o) => o.no === son) ? son : liste[0].no;
+  listeyiDoldur(ilk);
+  await odevYukle(ilk);
+})();
+</script>
+</body>
+</html>

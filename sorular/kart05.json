@@ -1,0 +1,95 @@
+{
+  "no": "05",
+  "odevler": [
+    9,
+    10
+  ],
+  "konu": "STL ve algoritmalar",
+  "sorular": [
+    {
+      "soru": "`std::map` ile `std::unordered_map` farkı?",
+      "kisa": "`map` sıralı bir ağaçtır (O(log n)); `unordered_map` sırasız bir hash tablosudur (ortalama O(1)).",
+      "maddeler": [
+        "İz kimliğinden ize hızlı erişim: `unordered_map`. Sıralı dolaşmak gerekirse: `map`.",
+        "Onlarca eleman için düz `vector` + doğrusal arama ikisini de geçebilir (önbellek)."
+      ],
+      "mulakatta": "Sıra gerekiyorsa map, yalnız hızlı arama gerekiyorsa unordered_map.",
+      "gorsel": "kart05_1",
+      "tablo": [
+        [
+          "",
+          "map",
+          "unordered_map"
+        ],
+        [
+          "Yapı",
+          "kırmızı-siyah ağaç",
+          "hash tablosu"
+        ],
+        [
+          "Arama",
+          "O(log n)",
+          "ortalama O(1), en kötü O(n)"
+        ],
+        [
+          "Sıra",
+          "anahtara göre sıralı",
+          "yok"
+        ],
+        [
+          "Anahtar ister",
+          "<",
+          "hash + =="
+        ]
+      ]
+    },
+    {
+      "soru": "Vector'de iterator/işaretçi ne zaman geçersiz olur?",
+      "kisa": "Yer değiştirme olursa hepsi; `insert`/`erase` olursa o noktadan sonrakiler.",
+      "maddeler": [
+        "Kapasiteyi aşan `push_back`, `insert`, `reserve` yer değiştirmeye yol açar.",
+        "Klasik hata: vector'ü dolaşırken içine eleman eklemek."
+      ],
+      "mulakatta": "vector değişince eski iterator'lara güvenmem; erase'in dönüş değerini kullanırım.",
+      "gorsel": "kart05_2"
+    },
+    {
+      "soru": "`emplace_back` ile `push_back` farkı?",
+      "kisa": "`push_back` hazır nesneyi kopyalar/taşır; `emplace_back` nesneyi argümanlardan doğrudan yerinde kurar.",
+      "maddeler": [
+        "Fark çoğu zaman küçüktür; taşınamayan ya da taşıması pahalı türlerde önemlidir."
+      ],
+      "mulakatta": "Argümanlarım varsa emplace_back, hazır nesnem varsa push_back(std::move(x)).",
+      "kod": "std::vector<Kare> v;\nv.push_back(Kare(1, 100));  // geçici nesne + taşıma\nv.emplace_back(1, 100);     // doğrudan vector'ün içinde kurulur"
+    },
+    {
+      "soru": "`std::sort` hangi algoritmayı kullanır, karmaşıklığı ne?",
+      "kisa": "O(n log n); uygulamalar genelde introsort kullanır.",
+      "maddeler": [
+        "Introsort: quicksort ile başlar, çok derinleşirse heapsort'a geçer, küçük parçalarda insertion sort.",
+        "Kararlı değildir; eşitlerin sırası gerekiyorsa `stable_sort` (merge sort tabanlı)."
+      ],
+      "mulakatta": "sort hızlı ama kararsız; sıra korunmalıysa stable_sort."
+    },
+    {
+      "soru": "`auto` ne zaman tehlikelidir?",
+      "kisa": "`auto` referansı ve `const`'u düşürür; farkında olmadan kopya alırsın.",
+      "maddeler": [
+        "`for (auto x : v)` kopyalar; değiştireceksen `auto&`, okuyacaksan `const auto&`.",
+        "Eigen ifadelerinde `auto` hesaplanmamış bir ifade tutar ve sarkan referansa dönüşebilir (Ödev 13)."
+      ],
+      "mulakatta": "Döngüde varsayılanım const auto&.",
+      "kod": "for (auto px : p)        px += 10;  // kopya: p değişmez!\nfor (auto& px : p)       px += 10;  // asıl eleman\nfor (const auto& t : tespitler) ... // oku, kopyalama"
+    },
+    {
+      "soru": "Başlıkta fonksiyon tanımlarsan ne olur? `inline` ne işe yarar?",
+      "kisa": "Başlık birden çok .cpp'ye girerse aynı fonksiyon birden çok kez tanımlanır ve bağlayıcı hata verir; `inline` buna izin verir.",
+      "maddeler": [
+        "Bu \"tek tanım kuralı\" (ODR) ihlalidir: \"multiple definition\" hatası.",
+        "Sınıf gövdesinde tanımlanan üye fonksiyonlar ve şablonlar kendiliğinden inline'dır.",
+        "`tespit.hpp`'deki `iou` bu yüzden `inline`."
+      ],
+      "mulakatta": "inline bugün \"birden çok çeviri biriminde aynı tanım olabilir\" demektir."
+    }
+  ]
+}

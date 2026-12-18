@@ -1,0 +1,91 @@
+{
+  "no": "03",
+  "odevler": [
+    5,
+    6
+  ],
+  "konu": "bellek",
+  "sorular": [
+    {
+      "soru": "Yığın (stack) ile öbek (heap) farkı?",
+      "kisa": "Yığın fonksiyonun yerel değişkenleri içindir, hızlı ve küçüktür; öbek büyük ve ömrü elle (ya da RAII ile) yönetilen bellektir.",
+      "maddeler": [
+        "Yığına büyük dizi koyarsan stack overflow olur (Windows'ta varsayılan ~1 MB).",
+        "Gerçek zamanlı döngüde her karede öbekten yer ayırmaktan kaçınılır: önceden ayır, yeniden kullan."
+      ],
+      "mulakatta": "Küçük ve kısa ömürlü yığında, büyük ya da uzun ömürlü öbekte.",
+      "gorsel": "kart03_1"
+    },
+    {
+      "soru": "Bellek sızıntısını nasıl önlersin, nasıl bulursun?",
+      "kisa": "Önlemek için RAII (vector, unique_ptr); bulmak için sanitizer ve bellek izleme.",
+      "maddeler": [
+        "Önle: elle `delete` yazma; sahipliği bir nesneye ver.",
+        "Bul: AddressSanitizer / LeakSanitizer, Linux'ta Valgrind, MSVC'de CRT debug heap.",
+        "Basit yol: uzun koşuda süreç belleğini izle; Ödev 06'daki canlı nesne sayacı."
+      ],
+      "mulakatta": "Sızıntıyı bulmaktan önce RAII ile hiç oluşturmamayı hedeflerim."
+    },
+    {
+      "soru": "Sarkan (dangling) referans/işaretçi nedir?",
+      "kisa": "Ömrü bitmiş bir nesneyi gösteren referans ya da işaretçidir.",
+      "maddeler": [
+        "Klasik 1: yerel değişkenin referansını döndürmek.",
+        "Klasik 2: `push_back` sonrası eski eleman işaretçisi (vector yer değiştirdi).",
+        "Klasik 3: `[&]` ile yakalanan yerel değişkenin, lambda başka thread'de çalışırken ölmesi."
+      ],
+      "mulakatta": "Referansın gösterdiği nesne, referanstan önce ölmemeli.",
+      "gorsel": "kart03_3"
+    },
+    {
+      "soru": "`new`/`delete` ile `malloc`/`free` farkı?",
+      "kisa": "`new` bellek ayırır VE kurucuyu çağırır; `malloc` yalnız ham bayt verir.",
+      "maddeler": [
+        "Karıştırmak (new ile alıp free ile vermek) tanımsız davranıştır."
+      ],
+      "mulakatta": "C++'ta malloc değil new, onun yerine de çoğu zaman make_unique.",
+      "tablo": [
+        [
+          "",
+          "new / delete",
+          "malloc / free"
+        ],
+        [
+          "Kurucu / yıkıcı",
+          "çağırır",
+          "çağırmaz"
+        ],
+        [
+          "Başarısızlıkta",
+          "std::bad_alloc fırlatır",
+          "NULL döndürür"
+        ],
+        [
+          "Tür",
+          "türlü işaretçi döner",
+          "void* döner"
+        ]
+      ]
+    },
+    {
+      "soru": "Tanımsız davranış (undefined behavior) nedir? Örnek ver.",
+      "kisa": "Standardın hiçbir garanti vermediği durumdur: çökebilir, çalışır görünebilir, optimizasyonda tuhaflaşabilir.",
+      "maddeler": [
+        "Dizi sınırı dışına erişmek · işaretli tamsayı taşması (`INT_MAX + 1`)",
+        "null işaretçiyi kullanmak · silinmiş belleği kullanmak · `delete`/`delete[]` karışıklığı",
+        "İlklenmemiş değişken okumak · veri yarışı (data race)"
+      ],
+      "mulakatta": "\"Bende çalışıyor\" tanımsız davranışın en tehlikeli hâlidir."
+    },
+    {
+      "soru": "`struct { char a; int b; char c; }` kaç bayt? Neden?",
+      "kisa": "Genelde 12: `int` 4'ün katı adreste durmak ister, araya dolgu baytları girer.",
+      "maddeler": [
+        "Üyeleri büyükten küçüğe dizersen 8 bayta iner.",
+        "Ağ/seri port paketi çözerken struct'ı doğrudan `memcpy`'lemek bu yüzden tehlikelidir (Ödev 25)."
+      ],
+      "mulakatta": "Hizalama yüzünden derleyici dolgu ekler; üye sırası boyutu etkiler.",
+      "gorsel": "kart03_6"
+    }
+  ]
+}

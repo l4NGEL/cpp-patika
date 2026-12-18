@@ -1,0 +1,91 @@
+{
+  "no": "07",
+  "odevler": [
+    13,
+    14
+  ],
+  "konu": "Eigen ve 1B Kalman (Ödev 13–14)",
+  "sorular": [
+    {
+      "soru": "Eigen'de `Matrix4d` ile `MatrixXd` farkı?",
+      "kisa": "`Matrix4d` sabit boyutlu, nesnenin içinde; `MatrixXd` dinamik boyutlu, öbekte.",
+      "maddeler": [
+        "`Matrix4d` = `Matrix<double, 4, 4>`; `Vector2d` = `Matrix<double, 2, 1>`.",
+        "Küçük sabit boyutlarda (≤ 4×4) Eigen döngüleri açar, çok hızlıdır.",
+        "Karıştırabilirsin ama atamada boyutlar çalışırken kontrol edilir."
+      ],
+      "mulakatta": "Boyut biliniyorsa sabit, bilinmiyorsa dinamik."
+    },
+    {
+      "soru": "Neden `S.inverse() * b` yerine `S.ldlt().solve(b)`?",
+      "kisa": "Ters almak hem daha yavaş hem sayısal olarak daha kararsız; çözmek doğrudan sonucu verir.",
+      "maddeler": [
+        "`ldlt`: simetrik pozitif (yarı) tanımlı matrisler için (P, S, R kovaryanslar tam böyle).",
+        "Genel kare matris: `partialPivLu()`, en sağlamı: `colPivHouseholderQr()`.",
+        "Aynı ayrıştırmayı birden çok sağ tarafla kullanabilirsin: `Eigen::LDLT<Eigen::Matrix2d> c = S.ldlt();`"
+      ],
+      "mulakatta": "Bir matrisin tersi gerçekten gerekmedikçe tersini almam, sistemi çözerim."
+    },
+    {
+      "soru": "Eigen'de `auto` neden tehlikeli olabilir?",
+      "kisa": "Eigen işlemleri hemen hesaplanmaz, \"ifade nesnesi\" döner; `auto` bunu tutar ve geçici nesne ölünce sarkar.",
+      "maddeler": [
+        "Bu tekniğe **ifade şablonu** (expression template) denir: `A + B + C` tek döngüde hesaplansın diye.",
+        "Kural: sonucu tutarken türü açık yaz (`Eigen::Matrix2d m = ...`) ya da `.eval()` ekle."
+      ],
+      "mulakatta": "Eigen ifadelerinde auto yerine somut tür yazarım.",
+      "gorsel": "kart07_3"
+    },
+    {
+      "soru": "`A = A.transpose();` neden yanlış sonuç verebilir?",
+      "kisa": "Örtüşme (aliasing): Eigen A'ya yazarken hâlâ A'dan okuyor, yarısı bozulmuş veriyi okur.",
+      "maddeler": [
+        "Doğrusu: `A.transposeInPlace();` ya da `A = A.transpose().eval();`",
+        "Matris çarpımında Eigen bunu varsayılan olarak önler (geçici kullanır); `noalias()` ile kapatılabilir."
+      ],
+      "mulakatta": "Bir matrisi kendi dönüşümüne atarken yerinde (InPlace) sürümü kullanırım."
+    },
+    {
+      "soru": "1B Kalman'da K nedir? 0'a ve 1'e yaklaşınca ne olur?",
+      "kisa": "K = P / (P + R): ölçüme ne kadar inanacağımızı söyleyen 0–1 arası oran.",
+      "maddeler": [
+        "K ≈ 1 (P ≫ R): tahmine güvenmiyoruz, sonuç ölçüme gider.",
+        "K ≈ 0 (P ≪ R): sensör gürültülü, tahmin pek değişmez.",
+        "Güncellemeden sonra P her zaman küçülür: P = (1 − K) P."
+      ],
+      "mulakatta": "Kalman, iki belirsiz bilgiyi güvenilirliklerine göre ağırlıklandırıp birleştirir.",
+      "gorsel": "kart07_5"
+    },
+    {
+      "soru": "Q'yu ya da R'yi büyütünce filtre nasıl davranır?",
+      "kisa": "Q büyürse filtre ölçümü daha çok izler (hızlı ama titrek); R büyürse daha çok yumuşatır (pürüzsüz ama gecikmeli).",
+      "maddeler": [
+        "Önemli olan Q/R oranı: ikisini birden 10 katına çıkarmak kararlı durumdaki K'yı değiştirmez.",
+        "Manevra yapan hedefte Q küçük kalırsa iz geride kalır; çok büyükse gürültüyü takip eder."
+      ],
+      "mulakatta": "Q modele, R sensöre ne kadar güvenmediğimi söyler; ayar ikisinin dengesidir.",
+      "tablo": [
+        [
+          "",
+          "Q büyük",
+          "R büyük"
+        ],
+        [
+          "K",
+          "büyür",
+          "küçülür"
+        ],
+        [
+          "Çıktı",
+          "ölçüme yakın, gürültülü",
+          "pürüzsüz, gecikmeli"
+        ],
+        [
+          "Ne zaman",
+          "hedef manevra yapıyor",
+          "sensör gürültülü"
+        ]
+      ]
+    }
+  ]
+}

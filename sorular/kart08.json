@@ -1,0 +1,72 @@
+{
+  "no": "08",
+  "odevler": [
+    15,
+    16
+  ],
+  "konu": "2B Kalman ve kapılama (Ödev 15–16)",
+  "sorular": [
+    {
+      "soru": "Sabit hız Kalman'da durum vektörü ve matrislerin boyutları?",
+      "kisa": "Durum [x, y, vx, vy] (4×1), ölçüm [x, y] (2×1): F, P, Q 4×4; H 2×4; R, S 2×2; K 4×2.",
+      "maddeler": [
+        "Kural: satır = çıktının boyutu, sütun = girdinin boyutu. H durumdan (4) ölçüme (2) götürür: 2×4.",
+        "K yeniliği (2) durum düzeltmesine (4) çevirir: 4×2."
+      ],
+      "mulakatta": "Boyutları durum ve ölçüm boyutundan türetirim, ezberlemem.",
+      "gorsel": "kart08_1"
+    },
+    {
+      "soru": "Tahmin ve güncelleme denklemlerini yaz.",
+      "kisa": "Tahmin: x = Fx, P = FPFᵀ + Q. Güncelleme: y = z − Hx, S = HPHᵀ + R, K = PHᵀS⁻¹, x += Ky, P = (I−KH)P.",
+      "maddeler": [
+        "Her kamera karesinde: önce tahmin (dt kadar ilerle), sonra eşleşen tespitle güncelle.",
+        "Tespit yoksa (örtülme) yalnız tahmin: iz ilerlemeye devam eder ama P büyür."
+      ],
+      "mulakatta": "Önce 1B hâlini yazıp sonra \"matris hâli birebir aynısı\" derim.",
+      "gorsel": "kart08_2"
+    },
+    {
+      "soru": "Hızı hiç ölçmüyoruz. Filtre hızı nasıl öğreniyor?",
+      "kisa": "F konum ile hızı bağlar; tahmin adımı P'de konum–hız çapraz kovaryansını doldurur, güncelleme konum hatasını bu yoldan hıza aktarır.",
+      "maddeler": [
+        "Örnek: tahmin sonrası P(x, vx) = 100 ise K'nın hız satırı sıfırdan farklı olur.",
+        "\"Hedef beklediğimden ileride çıktı → hızım sandığımdan büyük\" çıkarımının matematiği budur.",
+        "Bu yüzden ilk birkaç karede hız tahmini kötüdür, sonra oturur."
+      ],
+      "mulakatta": "Gözlenmeyen durum, gözlenenle kovaryans üzerinden öğrenilir."
+    },
+    {
+      "soru": "Q matrisi nasıl kurulur? `dt⁴/4` nereden geliyor?",
+      "kisa": "Model: her adımda σₐ'lı bilinmeyen sabit ivme var; ivme konumu a·dt²/2, hızı a·dt değiştirir.",
+      "maddeler": [
+        "G = [dt²/2, dt]ᵀ ise eksen başına Q = G Gᵀ σₐ² = [[dt⁴/4, dt³/2], [dt³/2, dt²]] σₐ².",
+        "x ve y eksenleri bağımsız: ikisinin arasındaki terimler 0.",
+        "σₐ ayar parametresidir: hedef ne kadar sert manevra yapabilir?"
+      ],
+      "mulakatta": "Q'yu rastgele köşegen yazmam; ivme gürültüsü modelinden türetirim.",
+      "kod": "// bir eksen için (konum, hız):\n//   [ dt⁴/4  dt³/2 ]\n//   [ dt³/2  dt²   ] × σa²"
+    },
+    {
+      "soru": "Mahalanobis kapılama nedir? Neden Öklid uzaklığı değil?",
+      "kisa": "Yeniliği S'nin belirsizliğine göre ölçer: d² = yᵀ S⁻¹ y; d² eşiğin üstündeyse tespit bu ize atanmaz.",
+      "maddeler": [
+        "S belirsizliğin şeklini taşır: hedef hızlı gidiyorsa hareket yönünde uzun bir elips.",
+        "d² ki-kare dağılır: 2B ölçümde %99 için eşik 9,21, %95 için 5,99.",
+        "Öklid her yönü eşit sayar; hızlı hedefin doğru tespitini reddedip yandaki yanlışı kabul edebilir."
+      ],
+      "mulakatta": "Kapı belirsizliğin şeklinde olmalı; Mahalanobis bu yüzden.",
+      "gorsel": "kart08_5"
+    },
+    {
+      "soru": "Joseph formu nedir, neden kullanılır?",
+      "kisa": "P = (I−KH)P(I−KH)ᵀ + KRKᵀ: kısa formla aynı sonuç ama P'nin simetrik ve pozitif kalmasını garanti eder.",
+      "maddeler": [
+        "Kısa form P = (I−KH)P yuvarlama hatalarıyla simetrikliği bozabilir; uzun koşuda filtre ıraksar.",
+        "Ayrıca yalnız optimal K için değil, her K için doğrudur.",
+        "Maliyeti biraz daha fazla matris çarpımı; 4×4'te önemsiz."
+      ],
+      "mulakatta": "Uzun süre çalışan takipçide sayısal kararlılık için Joseph formunu kullanırım."
+    }
+  ]
+}

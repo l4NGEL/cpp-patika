@@ -1,0 +1,91 @@
+{
+  "no": "01",
+  "odevler": [
+    1,
+    2
+  ],
+  "konu": "vector, referans, const",
+  "sorular": [
+    {
+      "soru": "`std::vector` ile `std::array` farkı nedir?",
+      "kisa": "`array`'in boyutu derlerken sabittir; `vector` çalışırken büyüyüp küçülebilir.",
+      "maddeler": [
+        "`array`: elemanlar nesnenin içinde durur, ek bellek ayrılmaz.",
+        "`vector`: elemanlar öbekte (heap) durur, gerekince daha büyük yere taşınır."
+      ],
+      "mulakatta": "Boyut sabit ve küçükse (3×3 çekirdek) `array`, değişkense (piksel listesi) `vector`.",
+      "gorsel": "kart01_1"
+    },
+    {
+      "soru": "`size()` ile `capacity()` farkı ne? `push_back` neden \"amortize O(1)\"?",
+      "kisa": "`size` içindeki eleman sayısı, `capacity` yer açmadan sığabilecek eleman sayısıdır.",
+      "maddeler": [
+        "Kapasite dolunca vector yaklaşık 2 katı yer ayırır ve elemanları taşır: bu O(n) ama seyrek.",
+        "Seyrek olduğu için eleman başına ortalama maliyet sabit kalır. Buna \"amortize O(1)\" denir.",
+        "Kaç eleman geleceğini biliyorsan `v.reserve(n)` ile taşımaları baştan önle."
+      ],
+      "mulakatta": "push_back çoğu zaman O(1); arada bir taşıma olur ama ortalaması sabittir.",
+      "gorsel": "kart01_2"
+    },
+    {
+      "soru": "`v[i]` ile `v.at(i)` farkı?",
+      "kisa": "`at(i)` sınırı kontrol eder ve hata fırlatır; `v[i]` hiç kontrol etmez.",
+      "maddeler": [
+        "`[]` hızlıdır ama dışarı taşarsan tanımsız davranış: çökebilir ya da sessizce yanlış çalışır.",
+        "Sıcak döngüde (her piksel) `[]`; dışarıdan gelen indekste `at()` ya da kendi kontrolün."
+      ],
+      "mulakatta": "at güvenli ama kontrol maliyeti var; [] hızlı ama sorumluluk sende.",
+      "gorsel": "kart01_3"
+    },
+    {
+      "soru": "Referans ile işaretçi (pointer) arasındaki farklar?",
+      "kisa": "Referans bir değişkenin ikinci adıdır; işaretçi adres tutan ayrı bir değişkendir.",
+      "maddeler": [
+        "Referans: doğarken bağlanır, null olamaz, sonradan başkasına bağlanamaz.",
+        "İşaretçi: `nullptr` olabilir, başka adresi gösterebilir, `*p` ve `p->` ile kullanılır."
+      ],
+      "mulakatta": "Mutlaka var olan şey için referans, olmayabilecek şey için işaretçi ya da std::optional.",
+      "gorsel": "kart01_4"
+    },
+    {
+      "soru": "`const int* p`, `int* const p`, `const int* const p` farkı?",
+      "kisa": "`const` solundakine (en solda ise sağındakine) uygulanır: ya gösterilen değer ya işaretçinin kendisi sabittir.",
+      "maddeler": [
+        "Okurken sağdan sola oku: `int* const p` → \"p sabit bir işaretçi, int'i gösteriyor\"."
+      ],
+      "mulakatta": "const int* veriyi korur, int* const işaretçiyi sabitler.",
+      "tablo": [
+        [
+          "Yazım",
+          "Gösterilen değer",
+          "İşaretçinin kendisi"
+        ],
+        [
+          "`const int* p`",
+          "değiştirilemez",
+          "başka yeri gösterebilir"
+        ],
+        [
+          "`int* const p`",
+          "değiştirilebilir",
+          "hep aynı adres"
+        ],
+        [
+          "`const int* const p`",
+          "değiştirilemez",
+          "hep aynı adres"
+        ]
+      ]
+    },
+    {
+      "soru": "`int i = -1; if (i < v.size())` neden `false` olabilir?",
+      "kisa": "`v.size()` işaretsizdir; karşılaştırmada `-1` işaretsize çevrilir ve dev bir sayı olur.",
+      "maddeler": [
+        "Derleyici bunu \"signed/unsigned mismatch\" uyarısıyla söyler. Uyarıları oku.",
+        "Çözüm: indeksi baştan `std::size_t` tut ya da önce `i < 0` durumunu ayrıca kontrol et."
+      ],
+      "mulakatta": "İşaretli ile işaretsizi karıştırınca -1 en büyük sayıya dönüşür.",
+      "gorsel": "kart01_6"
+    }
+  ]
+}

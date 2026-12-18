@@ -1,0 +1,286 @@
+{
+  "01": {
+    "gun": 1,
+    "konu": "vector, döngü, tamsayı bölmesi",
+    "kazanimlar": [
+      "std::vector oluşturup aralıklı for ve indeksli for ile gezebilirim",
+      "Tamsayı bölmesinin küsuratı neden attığını açıklayıp static_cast<double> ile düzeltebilirim",
+      "Boş girdi gibi kenar durumlarını fonksiyonun başında yakalayabilirim",
+      "int ile std::size_t (işaretli/işaretsiz) farkını ve karşılaştırma uyarısını açıklayabilirim"
+    ]
+  },
+  "02": {
+    "gun": 1,
+    "konu": "referans, const, uint8_t",
+    "kazanimlar": [
+      "Değerle, referansla ve const referansla geçirme farkını ve hangisini ne zaman seçeceğimi söyleyebilirim",
+      "uint8_t taşmasını açıklayıp int'te hesaplayıp kırparak önleyebilirim",
+      "for (auto& x : v) ile for (auto x : v) farkını bilirim",
+      "Bir işlemi hem yerinde değiştiren hem yeni değer döndüren iki sürüm olarak yazabilirim"
+    ]
+  },
+  "03": {
+    "gun": 1,
+    "konu": "struct, IoU",
+    "kazanimlar": [
+      "struct tanımlayıp süslü parantezle ilklendirebilirim",
+      "İki kutunun kesişimini min/max ile hesaplayabilirim",
+      "IoU'yu tanımlayıp sıfıra bölme durumunu ele alabilirim",
+      "IoU'nun küçük hedeflerdeki zayıflığını açıklayabilirim"
+    ]
+  },
+  "04": {
+    "gun": 1,
+    "konu": "class, sarmalama, satır-öncelikli bellek",
+    "kazanimlar": [
+      "class ile veriyi private tutup yalnız metotlarla erişim açabilirim",
+      "Kurucu ve üye ilklendirme listesi yazabilir, ilklendirme sırasını açıklayabilirim",
+      "(x, y) → y * genişlik + x indeksini türetebilirim",
+      "const ve const olmayan iki at() sürümünün neden gerektiğini açıklayabilirim",
+      "Geçersiz girdide istisna fırlatabilirim"
+    ]
+  },
+  "05": {
+    "gun": 1,
+    "konu": "3×3 filtre, eşikleme",
+    "kazanimlar": [
+      "İç içe döngüyle 3×3 komşuluğu dolaşıp kenarları doğru ele alabilirim",
+      "Girdiyi yerinde değiştirmenin filtreyi neden bozduğunu açıklayabilirim",
+      "Tamsayıda en yakına yuvarlamayı yazabilirim",
+      "Filtre + eşik ile gürültüyü silip hedef maskesi çıkarabilirim",
+      "Ayrılabilir filtrenin karmaşıklığa etkisini (k² → 2k) söyleyebilirim"
+    ]
+  },
+  "06": {
+    "gun": 2,
+    "konu": "new/delete, üçler kuralı",
+    "kazanimlar": [
+      "new[] / delete[] ile bellek ayırıp bırakabilirim",
+      "Sığ ve derin kopya farkını ve çift silme hatasını açıklayabilirim",
+      "Üçler kuralını uygulayıp kendine atamaya dayanıklı atama operatörü yazabilirim",
+      "Sıfırlar kuralını (rule of zero) ve neden vector tercih edildiğini açıklayabilirim"
+    ]
+  },
+  "07": {
+    "gun": 2,
+    "konu": "RAII, unique_ptr, virtual",
+    "kazanimlar": [
+      "RAII'yi tanımlayıp bir örnekle anlatabilirim",
+      "unique_ptr ile tek sahiplik ve std::move ile sahiplik devri yapabilirim",
+      "Soyut sınıf + virtual/override ile arayüz kurup çok biçimli çağrı yapabilirim",
+      "Taban sınıf yıkıcısının neden virtual olması gerektiğini açıklayabilirim",
+      "Fabrika fonksiyonu yazabilirim"
+    ]
+  },
+  "08": {
+    "gun": 2,
+    "konu": "taşıma, RVO, noexcept",
+    "kazanimlar": [
+      "lvalue/rvalue farkını ve std::move'un gerçekte ne yaptığını açıklayabilirim",
+      "Taşıma kurucusu ve taşıma ataması yazabilirim (beşler kuralı)",
+      "noexcept'in vector büyümesine etkisini açıklayabilirim",
+      "RVO'yu ve return std::move'un neden çoğu zaman gereksiz olduğunu söyleyebilirim"
+    ]
+  },
+  "09": {
+    "gun": 2,
+    "konu": "lambda, <algorithm>",
+    "kazanimlar": [
+      "Yakalama listeli lambda yazabilirim ([x], [&], [=])",
+      "stable_sort, count_if, accumulate, partial_sort kullanabilirim",
+      "erase-remove deyimini açıklayıp uygulayabilirim",
+      "Karşılaştırıcının neden > olup >= olmaması gerektiğini bilirim"
+    ]
+  },
+  "10": {
+    "gun": 2,
+    "konu": "NMS",
+    "kazanimlar": [
+      "Açgözlü NMS'i sözde kodla tahtada anlatabilirim",
+      "Sınıf bazlı NMS'i C++'ta yazabilirim",
+      "Zincir durumunu (bastırılan kutu kimseyi bastırmaz) açıklayabilirim",
+      "NMS'in karmaşıklığını ve kalabalık sahne sorununu (Soft-NMS) anlatabilirim"
+    ]
+  },
+  "11": {
+    "gun": 3,
+    "konu": "operatör aşırı yükleme: Matris",
+    "kazanimlar": [
+      "operator+, operator* ve operator() aşırı yükleyebilirim",
+      "Matris çarpımını üç döngüyle yazıp boyut kuralını açıklayabilirim",
+      "Operatörü üye mi serbest fonksiyon mu yazacağımı gerekçelendirebilirim"
+    ]
+  },
+  "12": {
+    "gun": 3,
+    "konu": "template<int R, int C>",
+    "kazanimlar": [
+      "Tür olmayan şablon parametresiyle boyutu derlemede bilinen matris yazabilirim",
+      "Yanlış boyutlu çarpımın derlenmemesini sağlayabilirim",
+      "Şablonların neden başlık dosyasında tanımlandığını açıklayabilirim"
+    ]
+  },
+  "13": {
+    "gun": 3,
+    "konu": "Eigen",
+    "kazanimlar": [
+      "Eigen'de sabit ve dinamik boyutlu matris kullanabilirim",
+      "Ters almak yerine ldlt().solve tercihini açıklayabilirim",
+      "Eigen'de auto ve ifade şablonu tuzağını bilirim"
+    ]
+  },
+  "14": {
+    "gun": 3,
+    "konu": "1B Kalman",
+    "kazanimlar": [
+      "Tahmin ve güncelleme adımlarını 1B'de yazabilirim",
+      "Kalman kazancının P ve R'ye göre nasıl değiştiğini açıklayabilirim",
+      "Q ve R'yi değiştirince sonucun nasıl değiştiğini gözlemleyip yorumlayabilirim"
+    ]
+  },
+  "15": {
+    "gun": 3,
+    "konu": "2B sabit hız Kalman",
+    "kazanimlar": [
+      "Durum vektörünü ve F, P, Q, H, R, K matrislerini boyutlarıyla tahtaya yazabilirim",
+      "Sabit hız modelinde predict/update'i Eigen ile yazabilirim",
+      "Ölçülmeyen hızın nasıl öğrenildiğini açıklayabilirim",
+      "Joseph formunun neden kullanıldığını söyleyebilirim"
+    ]
+  },
+  "16": {
+    "gun": 4,
+    "konu": "Mahalanobis kapılama",
+    "kazanimlar": [
+      "Yenilik ve S kovaryansından Mahalanobis uzaklığını hesaplayabilirim",
+      "Ki-kare eşiğiyle kapılama yapabilirim",
+      "Öklid yerine Mahalanobis'in neden daha iyi olduğunu açıklayabilirim"
+    ]
+  },
+  "17": {
+    "gun": 4,
+    "konu": "Iz sınıfı, unordered_map",
+    "kazanimlar": [
+      "İz yaşam döngüsünü (yeni, onaylı, kayıp, silinmiş) tasarlayabilirim",
+      "unordered_map ile kimlikten ize erişebilirim",
+      "İz yaşını ve kayıp sayacını yönetebilirim"
+    ]
+  },
+  "18": {
+    "gun": 4,
+    "konu": "açgözlü eşleştirme",
+    "kazanimlar": [
+      "IoU maliyet matrisi kurabilirim",
+      "Açgözlü eşleştirmeyi yazıp Macar algoritmasıyla farkını açıklayabilirim",
+      "Eşleşmeyen tespitleri ve izleri ayırabilirim"
+    ]
+  },
+  "19": {
+    "gun": 4,
+    "konu": "mini takipçi",
+    "kazanimlar": [
+      "Tespit → Kalman → eşleştirme → iz döngüsünü uçtan uca kurabilirim",
+      "Kısa örtülmede izi tahminle sürdürebilirim",
+      "Takipçiyi sentetik veride test edebilirim"
+    ]
+  },
+  "20": {
+    "gun": 4,
+    "konu": "takibi ölçmek",
+    "kazanimlar": [
+      "ID değişimini (IDSW) sayabilirim",
+      "Bir parametreyi değiştirip etkisini ölçerek yorumlayabilirim",
+      "MOTA/HOTA gibi metriklerin neyi ölçtüğünü anlatabilirim"
+    ]
+  },
+  "21": {
+    "gun": 5,
+    "konu": "chrono, önbellek",
+    "kazanimlar": [
+      "std::chrono ile süre ölçebilirim",
+      "Satır/sütun dolaşma farkını ölçüp önbellekle açıklayabilirim",
+      "Ölçmeden optimizasyon yapmamayı ve Debug/Release farkını bilirim"
+    ]
+  },
+  "22": {
+    "gun": 5,
+    "konu": "thread, mutex",
+    "kazanimlar": [
+      "std::thread başlatıp join edebilirim",
+      "Veri yarışını gösterip mutex / lock_guard ile düzeltebilirim",
+      "Kilitlenmenin (deadlock) nedenini ve önlemini açıklayabilirim"
+    ]
+  },
+  "23": {
+    "gun": 5,
+    "konu": "üretici-tüketici",
+    "kazanimlar": [
+      "condition_variable ile üretici-tüketici kuyruğu yazabilirim",
+      "Sahte uyanmayı ve koşullu beklemeyi açıklayabilirim",
+      "Kuyruğu düzgün kapatabilirim"
+    ]
+  },
+  "24": {
+    "gun": 5,
+    "konu": "halka tampon, atomic",
+    "kazanimlar": [
+      "Sabit boyutlu halka tampon yazabilirim",
+      "std::atomic'in ne zaman yeterli olduğunu açıklayabilirim",
+      "Gerçek zamanda eski kareyi düşürme politikasını gerekçelendirebilirim"
+    ]
+  },
+  "25": {
+    "gun": 5,
+    "konu": "bayt paketi, endianness, CRC",
+    "kazanimlar": [
+      "Bayt dizisinden alanları endianness'e dikkat ederek çözebilirim",
+      "Sağlama toplamı / CRC hesaplayıp doğrulayabilirim",
+      "struct'ı doğrudan memcpy'lemenin riskini (dolgu, hizalama) açıklayabilirim"
+    ]
+  },
+  "26": {
+    "gun": 6,
+    "konu": "cv::Mat",
+    "kazanimlar": [
+      "cv::Mat oluşturup piksellere at<uchar>(y, x) ile erişebilirim",
+      "Mat kopyası ile clone() farkını (referans sayımı) açıklayabilirim",
+      "Kendi Goruntu sınıfımla cv::Mat arasında dönüşüm yapabilirim"
+    ]
+  },
+  "27": {
+    "gun": 6,
+    "konu": "arka plan farkı → kutular",
+    "kazanimlar": [
+      "Arka plan farkı + eşik + morfoloji uygulayabilirim",
+      "Kontur bulup kutulara çevirebilirim",
+      "Bu yöntemin hangi koşulda çalışmadığını açıklayabilirim"
+    ]
+  },
+  "28": {
+    "gun": 6,
+    "konu": "hattı birleştir",
+    "kazanimlar": [
+      "Video okuyup kare kare işleyebilirim",
+      "Tespit ve takipçiyi birleştirip sonucu çizebilirim",
+      "Hattın darboğazını ölçebilirim"
+    ]
+  },
+  "29": {
+    "gun": 6,
+    "konu": "debugger, AddressSanitizer",
+    "kazanimlar": [
+      "Debugger'da kesme noktası, adım adım ilerleme ve değişken izleme yapabilirim",
+      "AddressSanitizer ile bellek hatasını bulabilirim",
+      "Bilerek bozulmuş bir kodu sistematik biçimde düzeltebilirim"
+    ]
+  },
+  "30": {
+    "gun": 6,
+    "konu": "tam prova",
+    "kazanimlar": [
+      "Kalman'ı koda bakmadan tahtada türetebilirim",
+      "IoU, NMS ve üretici-tüketiciyi tahtada yazabilirim",
+      "Projelerimi C++ ayrıntısıyla anlatabilirim"
+    ]
+  }
+}

@@ -1,0 +1,1310 @@
+{
+ "01": [
+  {
+   "kod": "std::vector<int> v = {5, 7, 9};\nint t = 0;\nfor (std::size_t i = 1; i < v.size(); ++i) t += v[i];\nstd::cout << t;",
+   "soru": "Ekrana ne yazar?",
+   "secenekler": [
+    "21",
+    "16",
+    "12",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "i 1'den başlıyor: yalnız v[1] + v[2] = 7 + 9 = 16."
+  },
+  {
+   "kod": "int toplam = 7, n = 2;\ndouble a = toplam / n;\ndouble b = static_cast<double>(toplam) / n;\nstd::cout << a << \" \" << b;",
+   "soru": "Ekrana ne yazar?",
+   "secenekler": [
+    "3.5 3.5",
+    "3 3.5",
+    "3 3",
+    "3.5 3"
+   ],
+   "dogru": 1,
+   "aciklama": "a'da int/int bölünüp 3 olur, sonra double'a çevrilir. b'de önce 7.0'a çevrilir, 3.5 çıkar."
+  },
+  {
+   "kod": "double ortalama(const std::vector<int>& v) {\n    double t = 0;\n    for (int x : v) t += x;\n    return t / v.size();\n}",
+   "soru": "ortalama({}) çağrılırsa ne olur?",
+   "secenekler": [
+    "0 döner",
+    "Derleme hatası",
+    "0/0 → NaN döner",
+    "Çöker"
+   ],
+   "dogru": 2,
+   "aciklama": "Boş vector'de t = 0 ve size() = 0: double'da 0.0/0 NaN verir. Başta if (v.empty()) return 0.0; ile yakala."
+  },
+  {
+   "kod": "std::vector<int> v = {1, 2, 3};\nint i = -1;\nif (i < v.size()) std::cout << \"küçük\";\nelse std::cout << \"büyük\";",
+   "soru": "Ekrana ne yazar?",
+   "secenekler": [
+    "küçük",
+    "büyük",
+    "Derlenmez",
+    "Hiçbir şey"
+   ],
+   "dogru": 1,
+   "aciklama": "v.size() işaretsiz; -1 işaretsize çevrilince dev bir sayı olur ve 3'ten büyüktür. Derleyici bunun için uyarı verir."
+  }
+ ],
+ "02": [
+  {
+   "kod": "void f(std::vector<int> v)        { v[0] = 9; }\nvoid g(std::vector<int>& v)       { v[0] = 9; }\nstd::vector<int> a = {1}, b = {1};\nf(a); g(b);  // a[0]? b[0]?",
+   "soru": "a[0] ve b[0] kaç olur?",
+   "secenekler": [
+    "9 ve 9",
+    "1 ve 9",
+    "9 ve 1",
+    "1 ve 1"
+   ],
+   "dogru": 1,
+   "aciklama": "f kopya alır, asıl a değişmez. g referans alır, b'nin kendisini değiştirir."
+  },
+  {
+   "kod": "std::uint8_t p = 250;\np = p + 10;\nstd::cout << static_cast<int>(p);",
+   "soru": "Ekrana ne yazar?",
+   "secenekler": [
+    "260",
+    "255",
+    "4",
+    "Derlenmez"
+   ],
+   "dogru": 2,
+   "aciklama": "uint8_t 0–255 tutar; 260 sığmaz, 256'ya göre sarar: 260 − 256 = 4. Doğrusu int'te hesaplayıp 255'e kırpmak."
+  },
+  {
+   "kod": "std::vector<int> v = {1, 2, 3};\nfor (auto x : v)  x *= 10;\nfor (auto& y : v) y += 1;\n// v = ?",
+   "soru": "Döngülerden sonra v ne olur?",
+   "secenekler": [
+    "{11, 21, 31}",
+    "{2, 3, 4}",
+    "{10, 20, 30}",
+    "{1, 2, 3}"
+   ],
+   "dogru": 1,
+   "aciklama": "İlk döngü kopyaları değiştirir, v'ye dokunmaz. İkincisi referansla asıl elemanları 1 artırır."
+  },
+  {
+   "kod": "void parlat(std::vector<int>& p, int k);            // A\nstd::vector<int> parlatilmis(std::vector<int> p, int k); // B",
+   "soru": "Orijinal görüntüyü bozmadan parlatılmış bir kopya istiyorsan hangisini çağırırsın?",
+   "secenekler": [
+    "A",
+    "B",
+    "İkisi de olur",
+    "Hiçbiri"
+   ],
+   "dogru": 1,
+   "aciklama": "B değerle alır, kendi kopyasını değiştirip döndürür. A yerinde değiştirir, orijinal bozulur."
+  }
+ ],
+ "03": [
+  {
+   "kod": "struct Kutu { int x, y, w, h; };\nKutu k{2, 3, 10};\nstd::cout << k.h;",
+   "soru": "Ekrana ne yazar?",
+   "secenekler": [
+    "10",
+    "0",
+    "Rastgele bir sayı",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Süslü parantezle ilklendirmede eksik kalan üyeler sıfırla doldurulur: h = 0."
+  },
+  {
+   "kod": "// A: x=0, w=10   B: x=6, w=10   (yalnız x ekseni)\nint sol = std::max(0, 6);\nint sag = std::min(0 + 10, 6 + 10);\nint genislik = std::max(0, sag - sol);",
+   "soru": "Kesişimin genişliği kaç?",
+   "secenekler": [
+    "4",
+    "6",
+    "10",
+    "16"
+   ],
+   "dogru": 0,
+   "aciklama": "sol = 6, sag = 10, genişlik 4. max(0, …) kutular hiç kesişmezse negatif çıkmasını önler."
+  },
+  {
+   "kod": "double iou(double kesisim, double a, double b) {\n    double birlesim = a + b - kesisim;\n    return kesisim / birlesim;\n}",
+   "soru": "a = b = 0 (iki boş kutu) olursa ne olur?",
+   "secenekler": [
+    "0 döner",
+    "1 döner",
+    "0/0 → NaN döner",
+    "Derlenmez"
+   ],
+   "dogru": 2,
+   "aciklama": "Birleşim 0 olur ve 0/0 NaN verir. Başta if (birlesim <= 0) return 0.0; ile korumak gerekir."
+  },
+  {
+   "kod": "// Kutular 2×2 ve 100×100; ikisi de 1 piksel sağa kayıyor.\n// Küçük kutu: IoU = 2/6 ≈ 0.33\n// Büyük kutu: IoU = 9900/10100 ≈ 0.98",
+   "soru": "Bu örnek IoU hakkında ne gösteriyor?",
+   "secenekler": [
+    "IoU boyuttan bağımsızdır",
+    "Küçük hedefte 1 piksellik hata IoU'yu çok düşürür",
+    "Büyük kutuda IoU yanlış hesaplanır",
+    "IoU 0.5'in altına hiç düşmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Aynı 1 piksellik kayma, küçük hedefte IoU'yu 0.33'e indiriyor. Uzaktaki drone gibi küçük hedeflerde IoU eşiği bu yüzden sorun çıkarır."
+  }
+ ],
+ "04": [
+  {
+   "kod": "class Goruntu {\n    std::vector<std::uint8_t> veri_;\npublic: int boyut() const { return (int)veri_.size(); }\n};\nGoruntu g;  g.veri_.resize(3);",
+   "soru": "Son satır ne olur?",
+   "secenekler": [
+    "Çalışır",
+    "Derleme hatası: veri_ private",
+    "Çalışma hatası",
+    "Uyarı verir ama derlenir"
+   ],
+   "dogru": 1,
+   "aciklama": "class'ta varsayılan erişim private'tır; dışarıdan veri_'ye erişilemez. Sarmalamanın amacı bu."
+  },
+  {
+   "kod": "class A {\n    int b_;  int a_;\npublic: A(int x) : a_(x), b_(a_ * 2) {}\n};",
+   "soru": "A(5) kurulunca b_ ne olur?",
+   "secenekler": [
+    "10",
+    "0",
+    "Belirsiz (çöp değer)",
+    "Derlenmez"
+   ],
+   "dogru": 2,
+   "aciklama": "Üyeler sınıftaki bildirim sırasıyla kurulur: önce b_, sonra a_. b_ kurulurken a_ henüz ilklenmemiş."
+  },
+  {
+   "kod": "// genişlik G = 4, yükseklik 3\nint x = 2, y = 1;\nint indeks = y * G + x;",
+   "soru": "indeks kaç olur?",
+   "secenekler": [
+    "6",
+    "9",
+    "5",
+    "7"
+   ],
+   "dogru": 0,
+   "aciklama": "Satır-öncelikli: 1. satır 4 eleman sonra başlar, 4 + 2 = 6."
+  },
+  {
+   "kod": "class G { public:\n    std::uint8_t& at(int x, int y);\n};\nvoid yaz(const G& g) { std::cout << (int)g.at(0, 0); }",
+   "soru": "yaz fonksiyonu derlenir mi?",
+   "secenekler": [
+    "Evet",
+    "Hayır: const nesnede const olmayan at çağrılamaz",
+    "Evet ama uyarı verir",
+    "Hayır: at referans döndürüyor"
+   ],
+   "dogru": 1,
+   "aciklama": "const G& üzerinden yalnız const metotlar çağrılabilir. Okumak için uint8_t at(int, int) const; sürümü gerekir."
+  },
+  {
+   "kod": "Goruntu(int g, int y) : veri_(g * y) {\n    if (g <= 0 || y <= 0)\n        throw std::invalid_argument(\"boyut\");\n}",
+   "soru": "Bu kurucudaki sorun ne?",
+   "secenekler": [
+    "Sorun yok",
+    "Kontrol geç: veri_ negatif boyutla kurulmaya çalışılır",
+    "throw kurucuda kullanılamaz",
+    "invalid_argument yanlış tür"
+   ],
+   "dogru": 1,
+   "aciklama": "İlklendirme listesi gövdeden önce çalışır. -3 * 4 size_t'ye çevrilince dev bir sayı olur ve kontrole sıra gelmeden bellek istenir."
+  }
+ ],
+ "05": [
+  {
+   "kod": "for (int dy = -1; dy <= 1; ++dy)\n    for (int dx = -1; dx <= 1; ++dx)\n        if (g.icinde_mi(x + dx, y + dy)) { t += g.at(x + dx, y + dy); ++n; }",
+   "soru": "(0, 0) köşe pikselinde n kaç olur?",
+   "secenekler": [
+    "9",
+    "4",
+    "6",
+    "1"
+   ],
+   "dogru": 1,
+   "aciklama": "Köşede 3×3 komşuluğun yalnız 2×2'si görüntünün içinde kalır: n = 4."
+  },
+  {
+   "kod": "// 1B ortalama filtresi, girdiyi YERİNDE değiştiriyor:\nstd::vector<int> p = {0, 9, 0};\nfor (int i = 1; i < 2; ++i) p[i] = (p[i-1] + p[i] + p[i+1]) / 3;\n// sonra i = 2 için p[1]'in YENİ değeri kullanılır",
+   "soru": "Filtreyi girdinin üzerine yazarak uygulamanın sorunu ne?",
+   "secenekler": [
+    "Daha hızlı çalışır, sorun yok",
+    "Sonraki pikseller değişmiş komşuları okur, sonuç bozulur",
+    "Derlenmez",
+    "Yalnız kenarlarda sorun olur"
+   ],
+   "dogru": 1,
+   "aciklama": "Her çıktı orijinal komşulardan hesaplanmalı. Sonucu ayrı bir görüntüye yaz."
+  },
+  {
+   "kod": "int t = 14, n = 4;\nint a = t / n;\nint b = (t + n / 2) / n;",
+   "soru": "a ve b kaç olur?",
+   "secenekler": [
+    "3 ve 4",
+    "3 ve 3",
+    "4 ve 4",
+    "3.5 ve 4"
+   ],
+   "dogru": 0,
+   "aciklama": "14/4 = 3.5. Tamsayı bölmesi aşağı keser (3). n/2 ekleyince en yakına yuvarlar (4)."
+  },
+  {
+   "kod": "Goruntu yumusak = ortalama_filtre3(g);\nGoruntu maske = esikle(yumusak, 120);\nint alan = beyaz_say(maske);",
+   "soru": "Eşiklemeden önce filtre uygulamanın amacı ne?",
+   "secenekler": [
+    "Görüntüyü küçültmek",
+    "Tek piksellik gürültünün eşiği geçmesini önlemek",
+    "Renkleri ters çevirmek",
+    "Hız"
+   ],
+   "dogru": 1,
+   "aciklama": "Ortalama alınınca tek bir parlak gürültü pikseli sönükleşir ve eşiği geçemez. Gerçek hedef büyük olduğu için kalır."
+  },
+  {
+   "kod": "// 5×5 çekirdek, 1920×1080 görüntü\n// tam 2B filtre:     piksel başına 25 çarpma\n// ayrılabilir (yatay + dikey):  piksel başına ? çarpma",
+   "soru": "Ayrılabilir filtrede piksel başına kaç çarpma olur?",
+   "secenekler": [
+    "25",
+    "10",
+    "5",
+    "50"
+   ],
+   "dogru": 1,
+   "aciklama": "k×k yerine önce yatay k, sonra dikey k: 2k = 10. Çekirdek büyüdükçe fark açılır."
+  }
+ ],
+ "06": [
+  {
+   "kod": "int* p = new int[5];\n// ... kullan ...\ndelete p;",
+   "soru": "Buradaki hata ne?",
+   "secenekler": [
+    "Hata yok",
+    "new[] ile alınan delete[] ile verilmeli",
+    "new int[5] derlenmez",
+    "delete'ten sonra p = nullptr şart"
+   ],
+   "dogru": 1,
+   "aciklama": "new[] ile delete[] eşleşmeli. delete p tanımsız davranıştır."
+  },
+  {
+   "kod": "struct T { int* v; T() : v(new int[3]) {} ~T() { delete[] v; } };\n{\n    T a;\n    T b = a;   // derleyicinin ürettiği kopya\n}",
+   "soru": "Kapsam bitince ne olur?",
+   "secenekler": [
+    "İkisi ayrı belleği siler",
+    "Aynı bellek iki kez silinir (çift silme)",
+    "Bellek sızar",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Varsayılan kopya işaretçiyi kopyalar (sığ kopya). a ve b aynı diziyi gösterir, ikisinin yıkıcısı da siler."
+  },
+  {
+   "kod": "T& operator=(const T& o) {\n    delete[] v;\n    v = new int[3];  std::copy(o.v, o.v + 3, v);\n    return *this;\n}",
+   "soru": "a = a; çalışınca ne olur?",
+   "secenekler": [
+    "Sorun yok",
+    "Önce kendi verisini siler, sonra silinmiş veriden kopyalar",
+    "Sonsuz döngü",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Kendine atamada o.v ile v aynı. Ya başta if (this == &o) return *this; ya da kopyala-ve-değiştir (copy-and-swap)."
+  },
+  {
+   "kod": "struct Tampon {\n    std::vector<int> veri;\n};  // yıkıcı, kopya kurucu, atama yok",
+   "soru": "Bu sınıfın kopyalanması güvenli mi?",
+   "secenekler": [
+    "Hayır, üçler kuralı eksik",
+    "Evet: vector kendi kopyasını ve silmesini yönetir",
+    "Yalnız taşınabilir",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Sıfırlar kuralı: kaynağı yöneten üye (vector) zaten doğru davranıyorsa hiçbir özel fonksiyon yazmana gerek yok."
+  }
+ ],
+ "07": [
+  {
+   "kod": "void f() {\n    std::lock_guard<std::mutex> kilit(m);\n    islem();   // istisna fırlatabilir\n}",
+   "soru": "islem() istisna fırlatırsa mutex ne olur?",
+   "secenekler": [
+    "Kilitli kalır",
+    "lock_guard'ın yıkıcısı açar",
+    "Program çöker",
+    "Tanımsız"
+   ],
+   "dogru": 1,
+   "aciklama": "RAII: kaynak nesnenin ömrüne bağlıdır. Kapsamdan çıkış nasıl olursa olsun yıkıcı çalışır."
+  },
+  {
+   "kod": "auto a = std::make_unique<int>(5);\nauto b = a;             // (1)\nauto c = std::move(a);  // (2)",
+   "soru": "Hangi satır derlenmez?",
+   "secenekler": [
+    "(1)",
+    "(2)",
+    "İkisi de",
+    "Hiçbiri"
+   ],
+   "dogru": 0,
+   "aciklama": "unique_ptr kopyalanamaz, tek sahiplik vardır. std::move ile sahiplik devredilir ve a boş (nullptr) kalır."
+  },
+  {
+   "kod": "struct D { virtual std::string ad() const { return \"D\"; } };\nstruct E : D { std::string ad() const override { return \"E\"; } };\nstd::unique_ptr<D> p = std::make_unique<E>();\nstd::cout << p->ad();",
+   "soru": "Ekrana ne yazar?",
+   "secenekler": [
+    "D",
+    "E",
+    "DE",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "ad virtual olduğu için çağrı nesnenin gerçek türüne (E) gider."
+  },
+  {
+   "kod": "struct Taban { ~Taban() {} };\nstruct Tur : Taban { std::vector<int> v; };\nTaban* p = new Tur;\ndelete p;",
+   "soru": "Buradaki sorun ne?",
+   "secenekler": [
+    "Sorun yok",
+    "Taban yıkıcısı virtual değil: Tur'un yıkıcısı çalışmaz",
+    "new Tur derlenmez",
+    "delete yerine delete[] gerek"
+   ],
+   "dogru": 1,
+   "aciklama": "Taban işaretçisiyle silerken yıkıcı virtual değilse tanımsız davranış olur. v sızar. Çok biçimli tabanda virtual ~Taban() = default;"
+  },
+  {
+   "kod": "std::unique_ptr<Dedektor> fabrika(const std::string& ad) {\n    if (ad == \"esik\") return std::make_unique<EsikDedektoru>(100);\n    return nullptr;\n}",
+   "soru": "Fabrika fonksiyonunun dönüş türü neden unique_ptr<Dedektor>?",
+   "secenekler": [
+    "Daha hızlı olduğu için",
+    "Çağıran, somut türü bilmeden tek sahibi olur",
+    "Dedektor kopyalanamadığı için",
+    "Zorunlu değil, Dedektor dönebilir"
+   ],
+   "dogru": 1,
+   "aciklama": "Taban işaretçisi çok biçimliliği korur. unique_ptr sahipliği açıkça çağırana verir. Değerle Dedektor döndürmek dilimlemeye yol açardı."
+  }
+ ],
+ "08": [
+  {
+   "kod": "std::string a = \"uzun bir metin\";\nstd::string b = std::move(a);\nstd::cout << a.size();",
+   "soru": "En doğru ifade hangisi?",
+   "secenekler": [
+    "Her zaman 14 yazar",
+    "std::move kendi başına taşımaz; a geçerli ama belirsiz durumdadır (genelde 0)",
+    "Derlenmez",
+    "Tanımsız davranış"
+   ],
+   "dogru": 1,
+   "aciklama": "std::move yalnız bir dönüşümdür (rvalue'ya cast). Taşımayı string'in taşıma kurucusu yapar. a'yı kullanabilirsin ama değerine güvenemezsin."
+  },
+  {
+   "kod": "Kare(Kare&& o) noexcept\n    : veri_(std::move(o.veri_)), no_(o.no_) {\n    o.no_ = -1;\n}",
+   "soru": "Bu ne?",
+   "secenekler": [
+    "Kopya kurucu",
+    "Taşıma kurucusu",
+    "Taşıma ataması",
+    "Yıkıcı"
+   ],
+   "dogru": 1,
+   "aciklama": "Kare&& parametresi taşıma kurucusudur. Kaynağı çalar ve o'yu yıkılabilir, geçerli bir durumda bırakır."
+  },
+  {
+   "kod": "struct K { std::vector<int> v;\n    K(K&& o) : v(std::move(o.v)) {}   // noexcept YOK\n    K(const K&) = default; };\nstd::vector<K> ks; /* ... */ ks.push_back(K{});",
+   "soru": "vector büyürken eski elemanları nasıl aktarır?",
+   "secenekler": [
+    "Taşır",
+    "Kopyalar",
+    "Rastgele",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Taşıma noexcept değilse vector güçlü istisna garantisini korumak için kopyalamayı seçer (move_if_noexcept)."
+  },
+  {
+   "kod": "Kare uret() {\n    Kare k(1, 1000);\n    return std::move(k);\n}",
+   "soru": "return std::move(k) için doğru ifade hangisi?",
+   "secenekler": [
+    "Gerekli, yoksa kopyalanır",
+    "Gereksiz, hatta NRVO'yu (kopya atlamayı) engelleyebilir",
+    "Derlenmez",
+    "Tanımsız davranış"
+   ],
+   "dogru": 1,
+   "aciklama": "Yerel değişken döndürülürken derleyici ya kopyayı tamamen atlar (NRVO) ya da otomatik taşır. Açık std::move bu atlamayı engeller."
+  }
+ ],
+ "09": [
+  {
+   "kod": "int esik = 100;\nauto f = [esik](int x) { return x > esik; };\nesik = 0;\nstd::cout << f(50);",
+   "soru": "Ekrana ne yazar?",
+   "secenekler": [
+    "1",
+    "0",
+    "Derlenmez",
+    "Tanımsız"
+   ],
+   "dogru": 1,
+   "aciklama": "[esik] değerle yakalar: lambda oluşturulduğu andaki 100'ü tutar. 50 > 100 yanlış, 0 yazar."
+  },
+  {
+   "kod": "std::vector<int> v = {3, 8, 1, 9, 4};\nauto n = std::count_if(v.begin(), v.end(), [](int x) { return x > 3; });\nint t = std::accumulate(v.begin(), v.end(), 0);",
+   "soru": "n ve t kaç olur?",
+   "secenekler": [
+    "3 ve 25",
+    "2 ve 25",
+    "3 ve 24",
+    "4 ve 25"
+   ],
+   "dogru": 0,
+   "aciklama": "3'ten büyükler 8, 9, 4: n = 3. Toplam 3+8+1+9+4 = 25."
+  },
+  {
+   "kod": "std::vector<int> v = {1, 0, 2, 0, 3};\nstd::remove(v.begin(), v.end(), 0);\nstd::cout << v.size();",
+   "soru": "Ekrana ne yazar?",
+   "secenekler": [
+    "3",
+    "5",
+    "2",
+    "0"
+   ],
+   "dogru": 1,
+   "aciklama": "remove eleman silmez, tutulanları öne kaydırıp yeni sonu döndürür. Boyutu değiştirmek için v.erase(std::remove(...), v.end())."
+  },
+  {
+   "kod": "std::sort(t.begin(), t.end(),\n    [](const Tespit& a, const Tespit& b) { return a.guven >= b.guven; });",
+   "soru": "Bu karşılaştırıcının sorunu ne?",
+   "secenekler": [
+    "Sorun yok",
+    ">= katı sıralama değil; eşit elemanlarda tanımsız davranış",
+    "Ters sıralar",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Karşılaştırıcı katı zayıf sıralama olmalı: cmp(a, a) false dönmeli. >= bunu bozar ve sort çökebilir."
+  }
+ ],
+ "10": [
+  {
+   "kod": "// tespitler güvene göre sıralı: A(0.9), B(0.8), C(0.7)\n// IoU(A,B) = 0.8   IoU(A,C) = 0.1   IoU(B,C) = 0.6\n// eşik 0.5",
+   "soru": "NMS sonrası hangileri kalır?",
+   "secenekler": [
+    "A",
+    "A ve C",
+    "A ve B",
+    "A, B ve C"
+   ],
+   "dogru": 1,
+   "aciklama": "A tutulur, B A'ya çok benzediği için bastırılır. C yalnız tutulanlarla (A) karşılaştırılır: 0.1 < 0.5, tutulur."
+  },
+  {
+   "kod": "bool bastirildi = std::any_of(tutulan.begin(), tutulan.end(),\n    [&](const Tespit& k) { return k.sinif == d.sinif && iou(k, d) > esik; });\nif (!bastirildi) tutulan.push_back(d);",
+   "soru": "k.sinif == d.sinif koşulu neden var?",
+   "secenekler": [
+    "Hız için",
+    "Farklı sınıftan kutular birbirini bastırmasın diye",
+    "Derleyici istediği için",
+    "Kopyaları silmek için"
+   ],
+   "dogru": 1,
+   "aciklama": "Aynı yerdeki bir drone ve bir kuş ayrı hedeflerdir. Sınıf bazlı NMS yalnız aynı sınıfı karşılaştırır."
+  },
+  {
+   "kod": "for (const Tespit& d : sirali)\n    if (/* d, TÜM tespitlerden daha güvenli biriyle IoU > eşik */) continue;\n    else tutulan.push_back(d);",
+   "soru": "Bu sezgisel yazımın zincir durumundaki hatası ne?",
+   "secenekler": [
+    "Hata yok",
+    "Bastırılmış bir kutu başka kutuları da bastırır",
+    "Çok hızlı çalışır",
+    "Sıralama bozulur"
+   ],
+   "dogru": 1,
+   "aciklama": "Karşılaştırma tutulanlarla yapılmalı. Bastırılan B, C'yi bastıramamalı."
+  },
+  {
+   "kod": "// n tespit, her tespit tutulanların hepsiyle karşılaştırılıyor\nfor (d : sirali)\n    for (k : tutulan) iou(k, d);",
+   "soru": "En kötü durumda karmaşıklık nedir?",
+   "secenekler": [
+    "O(n)",
+    "O(n log n)",
+    "O(n²)",
+    "O(n³)"
+   ],
+   "dogru": 2,
+   "aciklama": "İç içe iki döngü: en kötü durumda n·n/2 IoU hesabı, O(n²). Sıralama da O(n log n) ekler."
+  }
+ ],
+ "11": [
+  {
+   "kod": "Matris A(2, 3), B(3, 4);\nMatris C = A * B;\nstd::cout << C.satir() << \"x\" << C.sutun();",
+   "soru": "Ekrana ne yazar?",
+   "secenekler": [
+    "2x4",
+    "3x3",
+    "2x3",
+    "Hata fırlatır"
+   ],
+   "dogru": 0,
+   "aciklama": "(2×3)·(3×4): iç boyutlar 3 = 3 tutar, sonuç dış boyutlar 2×4."
+  },
+  {
+   "kod": "for (int i = 0; i < R; ++i)\n    for (int j = 0; j < C; ++j)\n        for (int k = 0; k < K; ++k)\n            s(i, j) += a(i, k) * b(k, j);",
+   "soru": "n×n iki matris için kaç çarpma yapılır?",
+   "secenekler": [
+    "n",
+    "n²",
+    "n³",
+    "2n"
+   ],
+   "dogru": 2,
+   "aciklama": "Her (i, j) için n çarpma, n² eleman: toplam n³."
+  },
+  {
+   "kod": "class Matris {\npublic:\n    Matris operator*(double k) const;   // üye\n};\nMatris B = 2.0 * A;",
+   "soru": "Son satır derlenir mi?",
+   "secenekler": [
+    "Evet",
+    "Hayır: üye operatörde sol taraf Matris olmalı",
+    "Evet ama uyarı verir",
+    "Çalışırken hata verir"
+   ],
+   "dogru": 1,
+   "aciklama": "Üye operator* yalnız A * 2.0'ı karşılar. 2.0 * A için serbest operator*(double, const Matris&) gerekir."
+  }
+ ],
+ "12": [
+  {
+   "kod": "template <int R, int C>\nstruct Mat { std::array<double, R * C> v{}; };\nstd::cout << sizeof(Mat<2, 3>);",
+   "soru": "Ekrana ne yazar? (double = 8 bayt)",
+   "secenekler": [
+    "8",
+    "24",
+    "48",
+    "Derlenmez"
+   ],
+   "dogru": 2,
+   "aciklama": "6 double nesnenin içinde: 6 × 8 = 48 bayt. Öbekte ayırma yok."
+  },
+  {
+   "kod": "template <int R, int K, int C>\nMat<R, C> operator*(const Mat<R, K>&, const Mat<K, C>&);\n\nauto x = Mat<4, 4>{} * Mat<2, 4>{};",
+   "soru": "Son satır ne olur?",
+   "secenekler": [
+    "Çalışırken hata fırlatır",
+    "Derleme hatası: K iki tarafta aynı olamıyor",
+    "Mat<4,4> döner",
+    "Mat<2,4> döner"
+   ],
+   "dogru": 1,
+   "aciklama": "Şablon eşleşmesi K = 4 ve K = 2'yi aynı anda isteyemez. Yanlış boyut daha derlenirken yakalanır."
+  },
+  {
+   "kod": "// mat.hpp:\ntemplate <int N> struct Mat { Mat birim(); };\n// mat.cpp:\ntemplate <int N> Mat<N> Mat<N>::birim() { /* ... */ }",
+   "soru": "main.cpp'den Mat<3>::birim() çağrılınca ne olur?",
+   "secenekler": [
+    "Çalışır",
+    "Bağlayıcı hatası: çözülemeyen sembol",
+    "Derleme hatası: Mat bilinmiyor",
+    "Uyarı"
+   ],
+   "dogru": 1,
+   "aciklama": "main.cpp derlenirken gövde görünmediği için Mat<3>::birim üretilmez. mat.cpp'de de kimse Mat<3> istemediği için üretilmez."
+  }
+ ],
+ "13": [
+  {
+   "kod": "Eigen::Matrix4d F = Eigen::Matrix4d::Identity();\nEigen::MatrixXd M(100, 3);\nEigen::Vector2d z(3, 4);\nstd::cout << z.norm();",
+   "soru": "Hangi ifade doğru?",
+   "secenekler": [
+    "F öbekte, M yığında",
+    "F nesnenin içinde (sabit), M öbekte (dinamik); ekrana 5 yazar",
+    "Üçü de dinamik",
+    "z.norm() 7 verir"
+   ],
+   "dogru": 1,
+   "aciklama": "Matrix4d derlemede 4×4'tür ve nesnenin içinde durur. MatrixXd'nin boyutu çalışırken belirlenir ve öbektedir. √(9+16) = 5."
+  },
+  {
+   "kod": "Eigen::Matrix2d S;  Eigen::Vector2d b;\n// S simetrik pozitif tanımlı (kovaryans)\nEigen::Vector2d x1 = S.inverse() * b;\nEigen::Vector2d x2 = S.ldlt().solve(b);",
+   "soru": "Kalman kodunda hangisi tercih edilir, neden?",
+   "secenekler": [
+    "x1: daha kısa",
+    "x2: ters almadan çözer, hızlı ve sayısal olarak kararlı",
+    "Fark yok",
+    "x2 derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Matrisin tersini almak gereksiz iş ve yuvarlama hatası demek. Simetrik pozitif tanımlı matriste ldlt doğrudan çözer."
+  },
+  {
+   "kod": "Eigen::Matrix2d A, B;\nauto e = (A + B).transpose();\nEigen::Matrix2d m = e;",
+   "soru": "Bu kodun riski ne?",
+   "secenekler": [
+    "Risk yok",
+    "e hesaplanmamış bir ifade; içindeki geçici nesneler ölmüş olabilir (sarkan referans)",
+    "Derlenmez",
+    "Yavaştır ama doğrudur"
+   ],
+   "dogru": 1,
+   "aciklama": "Eigen ifadeleri tembel hesaplanır. auto ifade nesnesini tutar. Türü açık yaz ya da .eval() ekle."
+  }
+ ],
+ "14": [
+  {
+   "kod": "void tahmin()           { P = P + Q; }\ndouble guncelle(double z) {\n    double K = P / (P + R);  x = x + K * (z - x);  P = (1 - K) * P;  return K;\n}",
+   "soru": "x = 0, P = 1, R = 1 iken guncelle(4) sonrası x ve P kaç?",
+   "secenekler": [
+    "x = 2, P = 0.5",
+    "x = 4, P = 0",
+    "x = 2, P = 1",
+    "x = 1, P = 0.5"
+   ],
+   "dogru": 0,
+   "aciklama": "K = 1/(1+1) = 0.5. x = 0 + 0.5·4 = 2. P = 0.5·1 = 0.5."
+  },
+  {
+   "kod": "double K = P / (P + R);\n// durum A: P = 100, R = 1\n// durum B: P = 1,   R = 100",
+   "soru": "Hangi durumda filtre ölçüme daha çok inanır?",
+   "secenekler": [
+    "A (K ≈ 0.99)",
+    "B (K ≈ 0.99)",
+    "İkisi aynı",
+    "Hiçbiri"
+   ],
+   "dogru": 0,
+   "aciklama": "A'da tahmine güvenmiyoruz (P büyük), sensör iyi: K → 1, sonuç ölçüme gider. B'de K ≈ 0.01."
+  },
+  {
+   "kod": "Kalman1B a{0, 1, /*Q=*/0.001, /*R=*/1};\nKalman1B b{0, 1, /*Q=*/1,     /*R=*/1};\n// ikisi de aynı gürültülü ölçümlerle 100 adım",
+   "soru": "Hangisinin çıktısı daha pürüzsüz ama ani değişime daha geç tepki verir?",
+   "secenekler": [
+    "a",
+    "b",
+    "Aynı",
+    "Kestirilemez"
+   ],
+   "dogru": 0,
+   "aciklama": "Küçük Q: \"hedef pek oynamaz\" der, K küçük kalır, ölçümleri yumuşatır ama sıçramaya geç yetişir."
+  }
+ ],
+ "15": [
+  {
+   "kod": "// durum x = [x, y, vx, vy]ᵀ, ölçüm z = [x, y]ᵀ\nEigen::Matrix<double, ?, ?> K;\nEigen::Matrix<double, ?, ?> H;",
+   "soru": "K ve H'nin boyutları?",
+   "secenekler": [
+    "K 4×2, H 2×4",
+    "K 2×4, H 4×2",
+    "K 4×4, H 2×2",
+    "K 2×2, H 4×4"
+   ],
+   "dogru": 0,
+   "aciklama": "H durumdan (4) ölçüme (2) götürür: 2×4. K yenilikten (2) durum düzeltmesine (4): 4×2."
+  },
+  {
+   "kod": "x_ = F_ * x_;\nP_ = F_ * P_ * F_.transpose() + Q_;\n// ----\nEigen::Matrix2d S = H_ * P_ * H_.transpose() + R_;",
+   "soru": "Üstteki iki satır ve alttaki satır sırasıyla hangi adımlar?",
+   "secenekler": [
+    "İkisi de tahmin",
+    "Tahmin; güncelleme (yenilik kovaryansı)",
+    "Güncelleme; tahmin",
+    "İkisi de güncelleme"
+   ],
+   "dogru": 1,
+   "aciklama": "Tahmin: x ve P'yi F ile ilerlet, Q ekle. S = HPHᵀ + R güncellemenin ilk adımıdır, K'yı hesaplamak için."
+  },
+  {
+   "kod": "// dt = 1, başta P = köşegen(1, 1, 100, 100), konum–hız çapraz terimi 0\nP_ = F_ * P_ * F_.transpose();\nstd::cout << P_(0, 2);",
+   "soru": "Ekrana ne yazar ve bu neden önemli?",
+   "secenekler": [
+    "0: hız konumdan bağımsız kalır",
+    "100: konum–hız ilişkisi doğar, güncelleme konum hatasını hıza aktarır",
+    "1",
+    "101"
+   ],
+   "dogru": 1,
+   "aciklama": "F konum ile hızı bağladığı için tahmin adımı çapraz kovaryansı doldurur. Hız ölçülmeden bu yoldan öğrenilir."
+  },
+  {
+   "kod": "// A: P = (I - K H) P\n// B: P = (I - K H) P (I - K H)ᵀ + K R Kᵀ",
+   "soru": "B'nin (Joseph formu) üstünlüğü ne?",
+   "secenekler": [
+    "Daha az işlem yapar",
+    "Yuvarlama hatalarına rağmen P'yi simetrik ve pozitif tutar",
+    "Farklı bir sonuç verir",
+    "Yalnız 1B'de çalışır"
+   ],
+   "dogru": 1,
+   "aciklama": "Matematikte ikisi aynı sonucu verir. Sayısal olarak A simetrikliği bozabilir ve uzun koşuda filtre ıraksar."
+  }
+ ],
+ "16": [
+  {
+   "kod": "Eigen::Matrix2d S;  S << 9, 0,\n                     0, 1;\nEigen::Vector2d y(3, 1);\ndouble d2 = y.dot(S.ldlt().solve(y));",
+   "soru": "d2 kaç olur?",
+   "secenekler": [
+    "10",
+    "2",
+    "1",
+    "4"
+   ],
+   "dogru": 1,
+   "aciklama": "S⁻¹ y = (3/9, 1/1) = (1/3, 1). yᵀ · bu = 3·(1/3) + 1·1 = 2."
+  },
+  {
+   "kod": "double d2 = mahalanobis2(z - tahmin, S);   // 2B ölçüm\nbool kabul = d2 <= 9.21;\n// d2 = 7.5 çıktı",
+   "soru": "Bu tespit kapıdan geçer mi? %95 eşiğiyle (5,99) ne olurdu?",
+   "secenekler": [
+    "Geçer; %95'te de geçer",
+    "Geçer; %95'te reddedilir",
+    "Geçmez; %95'te geçer",
+    "Geçmez; ikisinde de geçmez"
+   ],
+   "dogru": 1,
+   "aciklama": "7.5 ≤ 9.21 (%99 kapısı) ama 7.5 > 5.99 (%95 kapısı). Dar kapı yanlış eşleşmeyi azaltır, manevrada izi kaybettirebilir."
+  },
+  {
+   "kod": "// S = diag(36, 1): hedef sağa hızlı gidiyor\n// A: tahminin 10 px sağında   (Öklid 10)\n// B: tahminin 4 px üstünde     (Öklid 4)",
+   "soru": "Mahalanobis'e göre hangisi daha olası?",
+   "secenekler": [
+    "B: daha yakın",
+    "A: d² = 100/36 ≈ 2.8, B: d² = 16",
+    "Eşit",
+    "Hiçbiri kapıda değil"
+   ],
+   "dogru": 1,
+   "aciklama": "Belirsizlik hareket yönünde büyük. Yataydaki 10 px normal, dikeydeki 4 px şüpheli. Öklid her yönü eşit sayar."
+  }
+ ],
+ "17": [
+  {
+   "kod": "IzDeposu d(/*onay*/3, /*max_kayip*/2);\nint id = d.ekle(k);      // isabet 1, Yeni\nd.kacirdi(id);\nd.temizle();",
+   "soru": "temizle()'den sonra iz ne olur?",
+   "secenekler": [
+    "Kayip olur",
+    "Silinir: aday iz kaçırınca gider",
+    "Yeni kalır",
+    "Onayli olur"
+   ],
+   "dogru": 1,
+   "aciklama": "Henüz onaylanmamış iz tek bir kaçırmada silinir. Tek karelik yanlış alarmlar böyle kimlik almadan kaybolur."
+  },
+  {
+   "kod": "std::unordered_map<int, Iz> izler;\nconst Iz& a = izler[42];          // (1)\nauto it = izler.find(42);         // (2)",
+   "soru": "42 kimliği yoksa (1) ne yapar?",
+   "secenekler": [
+    "Hata fırlatır",
+    "Sessizce varsayılan bir Iz ekler",
+    "nullptr döner",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "operator[] anahtar yoksa ekler. Aramak için find (yoksa end()) ya da at (yoksa out_of_range)."
+  },
+  {
+   "kod": "// onay 3, max_kayip 2. Onaylı iz:\nd.kacirdi(id); d.kacirdi(id); d.kacirdi(id);\nint silinen = d.temizle();",
+   "soru": "silinen kaç olur ve neden?",
+   "secenekler": [
+    "0: kayıp iz hiç silinmez",
+    "1: kayip 3 > max_kayip 2",
+    "1: ilk kaçırmada silinir",
+    "3"
+   ],
+   "dogru": 1,
+   "aciklama": "Onaylı iz kaçırınca Kayıp olur ve max_kayip kare bekler. 3. kaçırmada kayip 3 > 2 olur ve silinir."
+  }
+ ],
+ "18": [
+  {
+   "kod": "std::vector<Kutu> izler(3), tespitler(5);\nMatris M = iou_matrisi(izler, tespitler);\n// M.size()? M[0].size()?",
+   "soru": "Matrisin boyutu nedir?",
+   "secenekler": [
+    "5 × 3",
+    "3 × 5",
+    "3 × 3",
+    "15 × 1"
+   ],
+   "dogru": 1,
+   "aciklama": "Satırlar izler (3), sütunlar tespitler (5): M[iz][tespit]."
+  },
+  {
+   "kod": "//        t0    t1\n// iz0 [ 0.70  0.65 ]\n// iz1 [ 0.68  0.00 ]       eşik 0.3",
+   "soru": "Global açgözlü ne eşleştirir? En iyi toplam ne olurdu?",
+   "secenekler": [
+    "(iz0,t0), iz1 eşleşmez; en iyi: (iz0,t1)+(iz1,t0) = 1.33",
+    "(iz0,t1),(iz1,t0)",
+    "Hiçbiri",
+    "(iz0,t0),(iz1,t1)"
+   ],
+   "dogru": 0,
+   "aciklama": "Açgözlü 0.70'i kapar, iz1'e 0.00 kalır. Macar algoritması 0.65 + 0.68 = 1.33'ü bulur."
+  },
+  {
+   "kod": "Eslestirme e = eslestir(tahminler, tespitler, 0.3);\nfor (int i : e.esiz_izler)     ++izler[i].kayip;\nfor (int j : e.esiz_tespitler) yeni_iz(tespitler[j]);",
+   "soru": "Eşleşmeyen bir tespit neyi temsil edebilir?",
+   "secenekler": [
+    "Yalnız yanlış alarmı",
+    "Yeni giren bir hedefi ya da yanlış alarmı; bu yüzden aday iz olarak başlar",
+    "Kayıp bir izi",
+    "Hiçbir şeyi, atılır"
+   ],
+   "dogru": 1,
+   "aciklama": "Takipçi bunu bilemez. Aday iz olarak başlatıp onay bekler; gerçek hedefse tekrar görünür."
+  }
+ ],
+ "19": [
+  {
+   "kod": "for (IzKaydi& iz : izler_) iz.filtre.tahmin();\nEslestirme e = eslestir(tahminler, tespitler, min_iou);\n// ... güncelle, kaçırdı ...\nizler_.erase(std::remove_if(...), izler_.end());   // sil",
+   "soru": "Silme adımı eşleştirmeden ÖNCE yapılsaydı ne olurdu?",
+   "secenekler": [
+    "Fark etmezdi",
+    "e'deki indeksler kaymış listeye işaret eder, yanlış iz güncellenir",
+    "Derlenmezdi",
+    "Daha hızlı olurdu"
+   ],
+   "dogru": 1,
+   "aciklama": "eslestir'in indeksleri çağrıldığı andaki izler_ sırasına göredir. Önce kullan, sonra sil."
+  },
+  {
+   "kod": "// hedef 4 kare görünmüyor, max_kayip = 5\n// her karede: tahmin() var, guncelle() yok\n// 5. karede hedef tahmini kutunun yakınında yeniden görünüyor",
+   "soru": "Ne olur?",
+   "secenekler": [
+    "Yeni kimlik alır",
+    "Tahmini kutuyla eşleşir, aynı kimlikle devam eder",
+    "Takipçi çöker",
+    "İz zaten silinmiştir"
+   ],
+   "dogru": 1,
+   "aciklama": "İz kayıp sayacıyla yaşadı ve tahmin onu hedefle birlikte ilerletti. Kısa örtülmede kimlik böyle korunur."
+  },
+  {
+   "kod": "auto sahne = [](int t) {\n    return (t >= 10 && t <= 13) ? std::vector<Kutu>{} : std::vector<Kutu>{hedef(t)};\n};",
+   "soru": "Bu sentetik sahne neyi test etmek için kurulmuş?",
+   "secenekler": [
+    "Yanlış alarmı",
+    "4 karelik örtülmeyi",
+    "İki hedefi",
+    "Kamera hareketini"
+   ],
+   "dogru": 1,
+   "aciklama": "10–13. karelerde tespit yok. Hedef gerçekte orada ama dedektör görmüyor: örtülme senaryosu."
+  }
+ ],
+ "20": [
+  {
+   "kod": "// GT 7'nin karelere göre eşleştiği iz:\n//  kare:  0  1  2  3  4  5\n//  iz:    3  3  –  –  5  3",
+   "soru": "IDSW kaç?",
+   "secenekler": [
+    "1",
+    "2",
+    "0",
+    "3"
+   ],
+   "dogru": 1,
+   "aciklama": "Eşleşmeyen kareler sayılmaz. 3 → 5 bir değişim, 5 → 3 bir değişim daha: toplam 2."
+  },
+  {
+   "kod": "// 4 karelik örtülmeli sahne\n// max_kayip = 2 → IDSW 1, MOTA 0.70\n// max_kayip = 6 → IDSW 0, MOTA 0.80",
+   "soru": "max_kayip'i hep çok büyük tutmanın bedeli ne olabilir?",
+   "secenekler": [
+    "Hiçbir bedeli yok",
+    "Giden hedeflerin izleri uzun yaşar, başka hedefe yanlış bağlanabilir",
+    "Takipçi yavaşlar, o kadar",
+    "IDSW artar"
+   ],
+   "dogru": 1,
+   "aciklama": "Ayar bir ödünleşim. Ölçerek, sahnenin tipik örtülme süresine göre seçilir."
+  },
+  {
+   "kod": "// FN = 10, FP = 4, IDSW = 1, GT toplamı = 100\ndouble mota = 1.0 - (fn + fp + idsw) / static_cast<double>(gt);",
+   "soru": "MOTA kaç? Bu metrik neyi zayıf ölçer?",
+   "secenekler": [
+    "0.85; kimlik tutarlılığını (IDF1/HOTA ona bakar)",
+    "0.85; tespit hatalarını",
+    "0.15; kimliği",
+    "0.86; hiçbir şeyi"
+   ],
+   "dogru": 0,
+   "aciklama": "1 − 15/100 = 0.85. IDSW genelde küçük bir paydır; kimlik tutarlılığı için IDF1 ya da HOTA kullanılır."
+  }
+ ],
+ "21": [
+  {
+   "kod": "auto bas = std::chrono::steady_clock::now();\nis_yap();\nauto fark = std::chrono::steady_clock::now() - bas;\ndouble ms = std::chrono::duration<double, std::milli>(fark).count();",
+   "soru": "Neden system_clock değil de steady_clock?",
+   "secenekler": [
+    "Daha hassas olduğu için",
+    "Geri gitmez; system_clock saat ayarlanınca geri gidebilir",
+    "Daha hızlı olduğu için",
+    "Fark yok"
+   ],
+   "dogru": 1,
+   "aciklama": "Süre ölçmek için tekdüze (monotonic) saat gerekir. system_clock duvar saatidir, zaman damgası içindir."
+  },
+  {
+   "kod": "// 2048×2048 int, satır satır saklı\nfor (int j = 0; j < N; ++j)\n    for (int i = 0; i < N; ++i)\n        s += m[i * N + j];",
+   "soru": "Bu döngü neden yavaş, nasıl hızlanır?",
+   "secenekler": [
+    "Çok toplama var; paralelleştir",
+    "Her adım 8 KB atlıyor, önbellek boşa gidiyor; döngüleri yer değiştir",
+    "int yavaş; double kullan",
+    "Hızlanmaz"
+   ],
+   "dogru": 1,
+   "aciklama": "İç döngü ardışık elemanları dolaşmalı. i dış, j iç olunca bir önbellek satırı 16 int'e yeter."
+  },
+  {
+   "kod": "// Debug derlemede ölçtüm: kare başına 45 ms\n// Rapor: \"30 fps'ye sığmıyor\"",
+   "soru": "Bu sonuçta ne eksik?",
+   "secenekler": [
+    "Hiçbir şey",
+    "Release (/O2) derlemede ölçülmemiş; Debug 5–20 kat yavaş olabilir",
+    "Ortalama alınmamış",
+    "fps yanlış hesaplanmış"
+   ],
+   "dogru": 1,
+   "aciklama": "Performans Release'te ölçülür ve hangi derleme/donanım olduğu yazılır. Önce doğru ölç, sonra optimize et."
+  }
+ ],
+ "22": [
+  {
+   "kod": "std::vector<std::thread> th;\nfor (int k = 0; k < 4; ++k)\n    th.emplace_back([&] { isle(k); });\nfor (auto& t : th) t.join();",
+   "soru": "Buradaki hata ne?",
+   "secenekler": [
+    "join sırası yanlış",
+    "k referansla yakalanmış; thread çalışırken k değişmiş olabilir. [&, k] olmalı",
+    "emplace_back olmaz",
+    "Hata yok"
+   ],
+   "dogru": 1,
+   "aciklama": "Döngü sayacını değerle yakala. Referansla yakalanınca thread'ler aynı (değişen, hatta yok olmuş) k'yı okur."
+  },
+  {
+   "kod": "long long n = 0;\n// 8 thread, her biri:\nfor (int i = 0; i < 100000; ++i) ++n;",
+   "soru": "Sonuç neden 800000 çıkmayabilir?",
+   "secenekler": [
+    "Taşma olur",
+    "++n oku-artır-yaz üç adım; iki thread aynı değeri okuyunca bir artış kaybolur (veri yarışı)",
+    "Thread'ler çalışmaz",
+    "Her zaman 800000 çıkar"
+   ],
+   "dogru": 1,
+   "aciklama": "Kilitsiz sayaç bizim testte 270–530 bin verdi. lock_guard ya da std::atomic<long long> gerekir."
+  },
+  {
+   "kod": "void transfer(Hesap& a, Hesap& b, int m) {\n    std::lock_guard<std::mutex> l1(a.m_);\n    std::lock_guard<std::mutex> l2(b.m_);\n    a.bakiye -= m; b.bakiye += m;\n}\n// t1: transfer(x, y)   t2: transfer(y, x)",
+   "soru": "Ne olabilir, nasıl düzeltilir?",
+   "secenekler": [
+    "Bir şey olmaz",
+    "Deadlock: t1 x'i, t2 y'yi tutup birbirini bekler. std::scoped_lock l(a.m_, b.m_);",
+    "Veri yarışı",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Kilitleri farklı sırada almak kilitlenmenin klasik nedeni. scoped_lock ikisini kilitlenmeden kaçınarak alır."
+  }
+ ],
+ "23": [
+  {
+   "kod": "T al() {\n    std::unique_lock<std::mutex> l(m_);\n    if (q_.empty()) cv_.wait(l);\n    T d = q_.front(); q_.pop();\n    return d;\n}",
+   "soru": "Bu kodun sorunu ne?",
+   "secenekler": [
+    "unique_lock yanlış",
+    "if yerine koşul döngüsü gerek: sahte uyanmada ya da başka tüketici önce alınca boş kuyruktan front okunur",
+    "pop önce gelmeli",
+    "Sorun yok"
+   ],
+   "dogru": 1,
+   "aciklama": "cv_.wait(l, [this]{ return !q_.empty() || kapali_; }); koşulu uyanınca yeniden kontrol eder."
+  },
+  {
+   "kod": "void kapat() {\n    { std::lock_guard<std::mutex> l(m_); kapali_ = true; }\n    cv_.notify_one();\n}\n// 3 tüketici al()'da bekliyor",
+   "soru": "Ne olur?",
+   "secenekler": [
+    "Üçü de çıkar",
+    "Yalnız biri uyanır; diğer ikisi sonsuza dek bekler. notify_all olmalı",
+    "Hiçbiri uyanmaz",
+    "Deadlock"
+   ],
+   "dogru": 1,
+   "aciklama": "Kapatma herkesi ilgilendirir: notify_all. Testteki bekçi bu durumda 'KİLİTLENDİ' der."
+  },
+  {
+   "kod": "std::lock_guard<std::mutex> l(m_);\ncv_.wait(l, [&] { return !q_.empty(); });",
+   "soru": "Neden derlenmez?",
+   "secenekler": [
+    "Lambda yanlış",
+    "wait std::unique_lock ister; lock_guard kilidi bırakıp geri alamaz",
+    "m_ const",
+    "Derlenir"
+   ],
+   "dogru": 1,
+   "aciklama": "wait bekleme sırasında kilidi bırakır, uyanınca geri alır. Bunu yalnız unique_lock destekler."
+  }
+ ],
+ "24": [
+  {
+   "kod": "// kapasite 4, bas_ = 3, adet_ = 2\n// veri_: [ B | . | . | A ]\nsize_t yer = (bas_ + adet_) % 4;",
+   "soru": "Sıradaki eleman nereye yazılır? Okuma sırası ne?",
+   "secenekler": [
+    "yer 5; A, B",
+    "yer 1; okuma A, B",
+    "yer 0; B, A",
+    "yer 2; A, B"
+   ],
+   "dogru": 1,
+   "aciklama": "(3 + 2) % 4 = 1. En eski bas_'ta: A (indeks 3), sonra dolanıp B (indeks 0)."
+  },
+  {
+   "kod": "// kamera 30 fps, dedektör 20 fps, sınırsız kuyruk\n// 10 saniye sonra ekrandaki görüntü ne kadar geride?",
+   "soru": "Ve ne yapılmalı?",
+   "secenekler": [
+    "Geride değil",
+    "Her saniye 10 kare birikir: ~100 kare (~3 s) geride. Sabit tampon + en eskiyi düşür",
+    "Dedektörü durdur",
+    "Kuyruğu büyüt"
+   ],
+   "dogru": 1,
+   "aciklama": "Sınırsız kuyruk hem belleği hem gecikmeyi büyütür. Canlıda en yeni kare işlenir, düşen kareler sayılır."
+  },
+  {
+   "kod": "std::atomic<int> bas{0}, adet{0};\n// iki thread aynı halka tampona yazıyor/okuyor",
+   "soru": "İki alanı atomic yapmak yeterli mi?",
+   "secenekler": [
+    "Evet",
+    "Hayır: ikisi birlikte tutarlı değişmeli; aralarına başka thread girer. Mutex gerekir",
+    "Yalnız bas atomic olmalı",
+    "volatile yeter"
+   ],
+   "dogru": 1,
+   "aciklama": "atomic tek değişkeni korur. Birden çok alanın değişmezi (invariant) için kilit."
+  }
+ ],
+ "25": [
+  {
+   "kod": "uint8_t p[] = {0x34, 0x12};\nuint16_t a = p[0] | (p[1] << 8);\nuint16_t b = (p[0] << 8) | p[1];",
+   "soru": "a ve b ne olur? Hangisi little-endian okuma?",
+   "secenekler": [
+    "a = 0x3412 (LE), b = 0x1234",
+    "a = 0x1234 (LE), b = 0x3412 (BE)",
+    "İkisi de 0x1234",
+    "İkisi de 0x3412"
+   ],
+   "dogru": 1,
+   "aciklama": "LE'de düşük bayt önce: p[0] = 0x34 düşük, p[1] = 0x12 yüksek → 0x1234."
+  },
+  {
+   "kod": "uint32_t v = p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);\n// p[3] = 0xFF",
+   "soru": "Buradaki gizli hata ne?",
+   "secenekler": [
+    "Yok",
+    "p[3] int'e yükselir; 0xFF << 24 işaretli int'i taşırır (tanımsız). uint32_t(p[3]) << 24",
+    "Sıra ters",
+    "| yerine + olmalı"
+   ],
+   "dogru": 1,
+   "aciklama": "Kaydırmadan önce baytı geniş işaretsiz türe çevir."
+  },
+  {
+   "kod": "#pragma pack(push, 1)\nstruct Baslik { uint8_t tip; uint32_t zaman; };\n#pragma pack(pop)\nmemcpy(&b, tampon, sizeof(b));   // tampon big-endian geliyor",
+   "soru": "Dolgu kalktı. Bu kod artık doğru mu?",
+   "secenekler": [
+    "Evet",
+    "Hayır: zaman ters baytlı okunur (x86 LE); ayrıca pack derleyiciye özel",
+    "Hayır: tip yanlış okunur",
+    "Evet, ama yavaş"
+   ],
+   "dogru": 1,
+   "aciklama": "pack yalnız dolguyu çözer. Endianness için alan alan kaydırarak okumak gerekir."
+  }
+ ],
+ "26": [
+  {
+   "kod": "cv::Mat m(480, 640, CV_8UC1);\nm.at<uchar>(10, 20) = 255;",
+   "soru": "Görüntünün genişliği ve boyanan piksel nedir?",
+   "secenekler": [
+    "Genişlik 480; x=10, y=20",
+    "Genişlik 640; x=20, y=10",
+    "Genişlik 640; x=10, y=20",
+    "Genişlik 480; x=20, y=10"
+   ],
+   "dogru": 1,
+   "aciklama": "Mat(satır, sütun, tür): 480 satır, 640 sütun. at(y, x): önce satır."
+  },
+  {
+   "kod": "cv::Mat a = cv::imread(\"kare.png\");\ncv::Mat b = a;\nb.setTo(0);",
+   "soru": "a'ya ne olur?",
+   "secenekler": [
+    "Değişmez",
+    "O da siyah olur: atama veriyi paylaşır (referans sayımı)",
+    "Boşalır",
+    "Derlenmez"
+   ],
+   "dogru": 1,
+   "aciklama": "Mat ataması yalnız başlığı kopyalar. Bağımsız kopya için a.clone()."
+  },
+  {
+   "kod": "cv::Mat roi = buyuk(cv::Rect(5, 3, 4, 2));\nstd::memcpy(hedef, roi.data, 4 * 2);",
+   "soru": "Bu kopyalama neden yanlış olabilir?",
+   "secenekler": [
+    "memcpy yavaştır",
+    "ROI sürekli değil: satırlar arasında büyük görüntünün geri kalanı var. Satır satır (ptr) kopyala",
+    "roi.data boştur",
+    "Doğru"
+   ],
+   "dogru": 1,
+   "aciklama": "isContinuous() false olabilir. Her satırın başı roi.ptr<uchar>(y), satırlar arası adım step."
+  }
+ ],
+ "27": [
+  {
+   "kod": "cv::absdiff(kare, arka, fark);\ncv::threshold(fark, maske, 40, 255, cv::THRESH_BINARY);\n// arka plan 100, nesne 30",
+   "soru": "Karanlık nesne maskede görünür mü?",
+   "secenekler": [
+    "Hayır, yalnız parlak nesne görünür",
+    "Evet: absdiff mutlak değer, |30 − 100| = 70 > 40",
+    "Hayır, 30 < 40",
+    "Belirsiz"
+   ],
+   "dogru": 1,
+   "aciklama": "Mutlak fark yönü önemsemez. kare − arka (doyumlu) olsaydı karanlık nesne 0'a düşerdi."
+  },
+  {
+   "kod": "cv::morphologyEx(maske, maske, cv::MORPH_OPEN,\n    cv::getStructuringElement(cv::MORPH_RECT, {3, 3}));",
+   "soru": "Bu satır ne yapar?",
+   "secenekler": [
+    "Delikleri doldurur",
+    "Erozyon + genleşme: 3×3'ten küçük lekeleri siler, büyük nesneleri korur",
+    "Kenarları bulur",
+    "Maskeyi tersine çevirir"
+   ],
+   "dogru": 1,
+   "aciklama": "Açma gürültüyü temizler. Delik doldurmak kapamanın (MORPH_CLOSE) işi."
+  },
+  {
+   "kod": "// her kare: arka = 0.5 * arka + 0.5 * kare\n// bir araç kavşakta 3 saniye duruyor (30 fps)",
+   "soru": "Ne olur?",
+   "secenekler": [
+    "Araç hep görünür",
+    "α çok büyük: araç birkaç karede arka plana karışır ve kaybolur",
+    "Ölçüm hatası olur",
+    "Hiçbir şey"
+   ],
+   "dogru": 1,
+   "aciklama": "Büyük α ışığa hızlı uyar ama duran nesneyi de çabuk yutar. Tipik α 0.01–0.05."
+  }
+ ],
+ "28": [
+  {
+   "kod": "while (cap.read(kare)) {\n    auto izler = hat.isle(gri(kare));\n    Hat::ciz(kare, izler);\n    // ... sonraki karede kare yine tespite gidiyor\n}",
+   "soru": "Çizimi doğrudan kare üzerine yapmanın riski ne?",
+   "secenekler": [
+    "Yok",
+    "Aynı Mat başka bir yerde de kullanılıyorsa (paylaşılan veri) çizim tespiti bozar; çizimi kopyaya yap",
+    "Çizim yavaştır",
+    "cap.read bozulur"
+   ],
+   "dogru": 1,
+   "aciklama": "Mat veriyi paylaşır. Gösterim için clone'a çiz; analiz edilen kare temiz kalsın."
+  },
+  {
+   "kod": "// ölçüm (kare başına): okuma 3 ms, tespit 28 ms, takip 0.4 ms, çizim 1 ms",
+   "soru": "Hattı hızlandırmak için önce neye bakarsın?",
+   "secenekler": [
+    "Takibi optimize ederim",
+    "Tespite: sürenin ~%85'i orada; ötekileri sıfırlasan bile en fazla ~4 ms kazanırsın",
+    "Çizimi kapatırım",
+    "Okumayı thread'e alırım"
+   ],
+   "dogru": 1,
+   "aciklama": "Darboğaz en uzun aşama. Amdahl yasası: küçük payı hızlandırmak toplamı az değiştirir."
+  },
+  {
+   "kod": "cv::rectangle(bgr, r, cv::Scalar(255, 0, 0), 2);",
+   "soru": "Kutu ekranda hangi renkte görünür?",
+   "secenekler": [
+    "Kırmızı",
+    "Mavi: OpenCV'de Scalar sırası B, G, R",
+    "Yeşil",
+    "Beyaz"
+   ],
+   "dogru": 1,
+   "aciklama": "Kırmızı için Scalar(0, 0, 255)."
+  }
+ ],
+ "29": [
+  {
+   "kod": "std::vector<int> v = {1, 2, 3};\nint& ilk = v[0];\nv.push_back(4);\nstd::cout << ilk;",
+   "soru": "ASan ile çalıştırınca ne görürsün?",
+   "secenekler": [
+    "1 yazar",
+    "heap-use-after-free: push_back eski bloğu silmiş olabilir",
+    "heap-buffer-overflow",
+    "Derleme hatası"
+   ],
+   "dogru": 1,
+   "aciklama": "Kapasite doluysa push_back yeniden ayırır; eski referans geçersizdir. Debug'da bazen \"çalışıyor\" görünür."
+  },
+  {
+   "kod": "char* r = new char[std::strlen(s)];\n// ... kopyala ...\nr[std::strlen(s)] = '\\0';",
+   "soru": "Hata ne?",
+   "secenekler": [
+    "delete eksik",
+    "Sondaki '\\0' için yer yok: 1 bayt taşma (heap-buffer-overflow, yazma)",
+    "strlen yanlış",
+    "Hata yok"
+   ],
+   "dogru": 1,
+   "aciklama": "C dizgisi n + 1 bayt ister. Modern C++'ta std::string kullan, bu hata hiç olmaz."
+  },
+  {
+   "kod": "int say(const std::vector<int>& v) {\n    int n;\n    for (int x : v) if (x > 0) ++n;\n    return n;\n}",
+   "soru": "Bu hatayı hangi araç gösterir?",
+   "secenekler": [
+    "ASan",
+    "Derleyici uyarısı (MSVC C4700 / -Wuninitialized); ASan yakalamaz",
+    "Debugger her zaman",
+    "Hiçbiri"
+   ],
+   "dogru": 1,
+   "aciklama": "Başlatılmamış değişken bellek erişim hatası değildir. Uyarıları oku; Debug'da çalışıp Release'te bozulan klasik tanımsız davranış."
+  }
+ ],
+ "30": [
+  {
+   "kod": "double ix = std::max(0.0, std::min(a.x + a.w, b.x + b.w) - std::max(a.x, b.x));\ndouble iy = /* aynısı y için */;\ndouble kesisim = ix * iy;\nreturn kesisim / (a.w * a.h + b.w * b.h - kesisim);",
+   "soru": "Bu IoU'da eksik olan ne?",
+   "secenekler": [
+    "max(0) gereksiz",
+    "Birleşim 0 ise (iki boş kutu) sıfıra bölme; önce kontrol et",
+    "ix yanlış",
+    "Eksik yok"
+   ],
+   "dogru": 1,
+   "aciklama": "Kenar durumu: alanı sıfır kutular. Tahtada da bunu söylemek artı puandır."
+  },
+  {
+   "kod": "// Kalman: R'yi 10 kat büyüttün (sensöre daha az güven)",
+   "soru": "Filtre nasıl davranır?",
+   "secenekler": [
+    "Ölçümü daha çok izler",
+    "K küçülür: ölçüme daha az, tahmine daha çok güvenir; daha düzgün ama daha geç tepki",
+    "P sıfırlanır",
+    "Değişmez"
+   ],
+   "dogru": 1,
+   "aciklama": "K = P Hᵀ (H P Hᵀ + R)⁻¹: R büyüdükçe K küçülür. Q büyürse tam tersi."
+  },
+  {
+   "kod": "// NMS: tespitler skora göre sıralandı\n// en yüksek alındı, onunla IoU > 0.5 olanlar atıldı, tekrar",
+   "soru": "Kalabalık sahnede bu yöntemin sorunu ne olabilir?",
+   "secenekler": [
+    "Yavaştır",
+    "Gerçekten üst üste binen iki farklı nesneden biri atılır",
+    "Hiç kutu kalmaz",
+    "Sorun yok"
+   ],
+   "dogru": 1,
+   "aciklama": "Örtüşen yayalar gibi. Çözümler: Soft-NMS (atma, skoru düşür), sınıf bazında NMS, eşik ayarı."
+  }
+ ]
+}

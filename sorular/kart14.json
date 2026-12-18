@@ -1,0 +1,73 @@
+{
+  "no": "14",
+  "odevler": [
+    27,
+    28
+  ],
+  "konu": "klasik tespit ve uçtan uca hat (Ödev 27–28)",
+  "sorular": [
+    {
+      "soru": "Sabit kamerada hareketli nesneyi derin öğrenmesiz nasıl bulursun?",
+      "kisa": "Arka plan farkı: |kare − arka| → eşik → morfolojik açma → kontur → sınırlayıcı kutu.",
+      "maddeler": [
+        "`absdiff` hem parlak hem karanlık nesneyi yakalar.",
+        "Eşik gürültüden büyük, nesne kontrastından küçük seçilir.",
+        "`findContours(RETR_EXTERNAL)` yalnız dış konturları verir; `boundingRect` kutuya çevirir.",
+        "Küçük alanlı kutular atılır (min alan)."
+      ],
+      "mulakatta": "Fark, eşik, açma, kontur: dört adımda klasik hareket tespiti.",
+      "gorsel": "kart14_1"
+    },
+    {
+      "soru": "Morfolojik açma ve kapama ne işe yarar?",
+      "kisa": "Açma (erozyon → genleşme) küçük gürültü lekelerini siler; kapama (genleşme → erozyon) nesnedeki küçük delikleri ve kopuklukları doldurur.",
+      "maddeler": [
+        "Çekirdek boyutu silinecek en büyük lekeyi belirler: 3×3 tek pikselleri siler.",
+        "Çekirdek nesneden büyükse nesne de silinir.",
+        "Sık kullanılan sıra: önce açma (gürültü), sonra kapama (delik)."
+      ],
+      "mulakatta": "Açma gürültüyü, kapama delikleri temizler; çekirdek boyutu nesneden küçük olmalı.",
+      "gorsel": "kart14_2"
+    },
+    {
+      "soru": "Arka plan modelini nasıl güncel tutarsın?",
+      "kisa": "Hareketli ortalama: arka = (1 − α)·arka + α·kare (`accumulateWeighted`). Daha sağlamı piksel başına Gauss karışımı: `createBackgroundSubtractorMOG2`.",
+      "maddeler": [
+        "α küçük: ışık değişimine yavaş uyum. α büyük: duran nesne çabuk arka plana karışır.",
+        "Ön plan pikselleri güncellemeye katılmazsa duran nesne daha geç kaybolur.",
+        "MOG2 gölgeyi ayrıca işaretleyebilir (gri değer)."
+      ],
+      "mulakatta": "α bir ödünleşim: ışığa uyum hızı ile duran nesneyi kaybetme hızı."
+    },
+    {
+      "soru": "Arka plan farkı hangi durumlarda çalışmaz?",
+      "kisa": "Kamera hareketi, arka plana benzeyen nesne, ani ışık değişimi, gölge, duran nesne, birbirine değen nesneler.",
+      "maddeler": [
+        "Hareketli kamerada önce kamera hareketi telafisi (homografi/optik akış) gerekir.",
+        "Bu yüzden sahada genelde derin öğrenme dedektörü kullanılır.",
+        "Ama hızlıdır: gömülü sistemde ön filtre ya da ilgi bölgesi önerisi olarak işe yarar."
+      ],
+      "mulakatta": "Sabit kamera ve kontrollü sahnede iyi; hareketli platformda tek başına yetmez."
+    },
+    {
+      "soru": "Uçtan uca hattın darboğazını nasıl bulursun?",
+      "kisa": "Her aşamanın süresini ayrı ölç (okuma, ön işleme, çıkarım, takip, çizim). En yavaş aşamayı hızlandır; ötekileri hızlandırmak toplamı az değiştirir.",
+      "maddeler": [
+        "Kare başına ortalamanın yanında en kötü süreye (p99) de bak.",
+        "Aşamalar ayrı thread'lerdeyse hat hızı en yavaş aşamanın hızıdır.",
+        "Ölçümü Release'te ve hedef donanımda yap."
+      ],
+      "mulakatta": "Aşama aşama ölçerim; en yavaşını hızlandırırım."
+    },
+    {
+      "soru": "Kamera 30 fps, hattın 20 fps. Ne yaparsın?",
+      "kisa": "Önce ölç ve darboğazı bul. Kısa vadede okuma ile işlemeyi ayır ve eski kareleri düşür; gecikme sabit kalsın. Sonra darboğazı hızlandır.",
+      "maddeler": [
+        "Hızlandırma: daha küçük giriş çözünürlüğü, FP16/INT8 (TensorRT), GPU ön işleme, çıkarımı her N karede bir yapıp aradaki kareleri takipçiyle doldurmak.",
+        "Takipçi atlanan karelerde tahmin adımını sürdürür.",
+        "Düşen kare sayısını raporla: kaç kare kaybedildiği bir kalite ölçüsü."
+      ],
+      "mulakatta": "Gecikmeyi sabitlemek için eski kareyi düşürür, sonra ölçtüğüm darboğazı hızlandırırım."
+    }
+  ]
+}

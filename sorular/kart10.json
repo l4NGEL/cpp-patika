@@ -1,0 +1,69 @@
+{
+  "no": "10",
+  "odevler": [
+    19,
+    20
+  ],
+  "konu": "takipçi ve ölçüm (Ödev 19–20)",
+  "sorular": [
+    {
+      "soru": "Çoklu hedef takipçisinin bir karesini baştan sona anlat.",
+      "kisa": "Tahmin → (tahmin, tespit) eşleştirme → eşleşenleri güncelle → eşleşmeyen izleri kaçırdı say → eskileri sil → eşleşmeyen tespitlerden yeni iz → onaylıları çıktı ver.",
+      "maddeler": [
+        "Bu yapı SORT'un kendisi; ByteTrack düşük güvenli tespitlerle ikinci bir eşleştirme turu ekler.",
+        "Sıra önemli: eşleştirme indeksleri silmeden önceki listeye göredir."
+      ],
+      "mulakatta": "Takipçim kare başına yedi adım: tahmin, eşleştir, güncelle, kaçırdı, sil, yeni iz, çıktı.",
+      "gorsel": "kart10_1"
+    },
+    {
+      "soru": "Alfa-beta filtresi ile Kalman filtresi arasındaki ilişki?",
+      "kisa": "Alfa-beta, kazançları (α konum, β hız) sabit tutulan sabit hız filtresidir; Kalman bu kazançları P, Q, R'den her adım hesaplar.",
+      "maddeler": [
+        "Kalman kararlı duruma oturunca K sabitlenir; o sabit K bir alfa-beta filtresine denk gelir.",
+        "Alfa-beta ucuz ve basit ama belirsizlik (P) tutmaz: Mahalanobis kapısı kuramaz, başlangıçta yavaş öğrenir."
+      ],
+      "mulakatta": "Alfa-beta, K'sı sabitlenmiş bir Kalman gibidir; belirsizlik bilgisi yoktur."
+    },
+    {
+      "soru": "ID değişimi (IDSW) nedir, nasıl sayılır?",
+      "kisa": "Bir gerçek nesnenin eşleştiği iz kimliği, en son eşleştiği kimlikten farklı olduğunda +1.",
+      "maddeler": [
+        "Eşleşmediği kareler sayılmaz; kimlik son bilinen kimliğe göre karşılaştırılır.",
+        "Tipik nedenler: örtülmede izin silinmesi, kesişen hedeflerde kimlik takası, coasting izin yanlış yere kayması."
+      ],
+      "mulakatta": "IDSW kimlik tutarlılığını ölçer; örtülme sonrası yeni kimlik en sık nedenidir.",
+      "gorsel": "kart10_3"
+    },
+    {
+      "soru": "MOTA nedir, neyi iyi ölçmez?",
+      "kisa": "MOTA = 1 − (FN + FP + IDSW) / GT; tespit hatalarını ağır sayar, kimlik tutarlılığını zayıf ölçer.",
+      "maddeler": [
+        "IDSW sayısı FN/FP'nin yanında genelde küçüktür; kimliği sürekli karıştıran takipçi bile yüksek MOTA alabilir.",
+        "IDF1: kimliklerin ne kadar uzun süre doğru kaldığını ölçer.",
+        "HOTA: tespit (DetA) ve eşleştirme (AssA) doğruluğunu dengeli birleştirir; bugün standart."
+      ],
+      "mulakatta": "Kimlik tutarlılığı için MOTA'ya değil IDF1 ya da HOTA'ya bakarım."
+    },
+    {
+      "soru": "`max_kayip` (max_age) nasıl seçilir?",
+      "kisa": "Sahnedeki tipik örtülme süresine ve kare hızına göre, ölçerek: IDSW ile yanlış eşleşme/hayalet iz arasındaki denge.",
+      "maddeler": [
+        "Küçük: kısa örtülmede iz silinir, hedef yeni kimlikle döner (IDSW artar).",
+        "Büyük: giden hedeflerin izleri uzun yaşar, başka bir hedefe yanlış bağlanma riski artar.",
+        "Saniye cinsinden düşün: 30 fps'de 30 kare = 1 s."
+      ],
+      "mulakatta": "Parametreyi sezgiyle değil, IDSW ve MOTA/HOTA'yı tarayarak seçerim."
+    },
+    {
+      "soru": "Takipçiyi gerçek veri olmadan nasıl test edersin?",
+      "kisa": "Sentetik sahne: hedeflerin gerçek konumunu bildiğin, örtülme, yanlış alarm ve kesişme gibi zor durumları tek tek kurduğun senaryolar.",
+      "maddeler": [
+        "Her senaryo tek bir davranışı test eder: \"4 karelik örtülmede kimlik korunur\" gibi.",
+        "Gerçek veride (KITTI, MOT17) genel başarıyı, sentetikte belirli hataları ölçersin.",
+        "Rastgelelik kullanıyorsan tohumu sabitle; test her seferinde aynı sonucu versin."
+      ],
+      "mulakatta": "Önce sentetik senaryolarla davranışı, sonra gerçek veriyle başarıyı ölçerim."
+    }
+  ]
+}

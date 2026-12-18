@@ -1,0 +1,70 @@
+{
+  "no": "09",
+  "odevler": [
+    17,
+    18
+  ],
+  "konu": "izler ve eşleştirme (Ödev 17–18)",
+  "sorular": [
+    {
+      "soru": "Bir izin yaşam döngüsü nasıl olur? Neden yeni iz hemen ekrana çıkmaz?",
+      "kisa": "Yeni (aday) → isabet sayısı onaya ulaşınca Onaylı → kaçırınca Kayıp → geri gelirse Onaylı, çok uzun kaçırılırsa silinir.",
+      "maddeler": [
+        "Aday aşaması tek karelik yanlış alarmların kimlik almasını önler (SORT'ta min_hits).",
+        "Kayıp aşaması kısa örtülmede kimliği korur (SORT'ta max_age).",
+        "Bedeli: onay beklerken ilk birkaç kare kaçar (FN), kayıp iz bir süre hayalet gibi yaşar."
+      ],
+      "mulakatta": "Onay yanlış alarmı, kayıp beklemesi kimlik değişimini önler; ikisi de ölçerek ayarlanır.",
+      "gorsel": "kart09_1"
+    },
+    {
+      "soru": "`std::map` mi `std::unordered_map` mi? İz deposu için hangisi?",
+      "kisa": "Kimlikten ize hızlı erişim yeterliyse `unordered_map` (ortalama O(1)); sıralı dolaşmak gerekiyorsa `map`.",
+      "maddeler": [
+        "unordered_map'te dolaşma sırası tanımsızdır; çıktıyı sıralı istiyorsan ayrıca sırala.",
+        "Onlarca iz için düz bir `vector` ve doğrusal arama da yeterince hızlıdır, önbellek dostudur."
+      ],
+      "mulakatta": "Sıra gerekmiyorsa unordered_map; çok az eleman varsa vector de olur."
+    },
+    {
+      "soru": "`unordered_map`'i dolaşırken eleman nasıl silinir?",
+      "kisa": "`it = m.erase(it);` ile: erase silinen elemandan sonrakinin iterator'unu döndürür.",
+      "maddeler": [
+        "`for (auto& [k, v] : m) if (...) m.erase(k);`: silinen elemanın iterator'u geçersizleşir, tanımsız davranış.",
+        "C++20'de kısa yolu: `std::erase_if(m, [](const auto& p) { ... });`"
+      ],
+      "mulakatta": "Dolaşırken silmede erase'in döndürdüğü iterator'u kullanırım.",
+      "kod": "for (auto it = izler.begin(); it != izler.end(); ) {\n    if (it->second.kayip > max_kayip) it = izler.erase(it);\n    else ++it;\n}"
+    },
+    {
+      "soru": "Açgözlü eşleştirme ile Macar algoritmasının farkı?",
+      "kisa": "Açgözlü her adımda en büyük IoU'yu kapar; Macar algoritması toplamı en büyük atamayı bulur (O(n³)).",
+      "maddeler": [
+        "Hedefler birbirinden uzaksa ikisi aynı sonucu verir; kalabalıkta açgözlü hata yapabilir.",
+        "SORT/ByteTrack Macar algoritmasını (ya da Jonker-Volgenant'ı) kullanır.",
+        "Satır satır açgözlü (her iz sırayla en iyisini alır) global açgözlüden de kötüdür."
+      ],
+      "mulakatta": "Açgözlü basit ve hızlı ama optimal değil; kalabalık sahnede Macar.",
+      "gorsel": "kart09_4"
+    },
+    {
+      "soru": "Eşleştirmede neden önceki kutu değil de tahmin edilen kutu kullanılır?",
+      "kisa": "Hedef hareket ediyor; tahmin kutuyu hedefin bu karede olması gereken yere taşır, IoU yüksek kalır.",
+      "maddeler": [
+        "Hızlı ve küçük hedefte önceki kutuyla IoU sıfıra düşebilir, iz kopar.",
+        "Örtülmede de aynı tahmin izi ilerletir; hedef dönünce tahmini kutu onu bekliyor olur.",
+        "Kamera dönüyorsa tahmine kamera hareketi de eklenmeli (iha-takip'te optik akış ile CMC)."
+      ],
+      "mulakatta": "Eşleştirme tahmin ile ölçüm arasında yapılır; Kalman'ın takipteki asıl işi bu."
+    },
+    {
+      "soru": "IoU eşleştirmesi hangi durumda başarısız olur, ne yapılır?",
+      "kisa": "Küçük ve hızlı hedeflerde ya da düşük kare hızında tahmin ile tespit hiç örtüşmeyebilir (IoU = 0).",
+      "maddeler": [
+        "Çözümler: merkez uzaklığı ya da Mahalanobis kapısı, kamera hareketi telafisi, daha yüksek kare hızı.",
+        "Benzer görünen hedefleri ayırmak için görünüm özniteliği (DeepSORT'taki Re-ID gömmesi)."
+      ],
+      "mulakatta": "Uzaktaki küçük drone'da IoU yerine uzaklık tabanlı maliyet daha sağlamdır."
+    }
+  ]
+}

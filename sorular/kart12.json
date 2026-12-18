@@ -1,0 +1,71 @@
+{
+  "no": "12",
+  "odevler": [
+    23,
+    24
+  ],
+  "konu": "üretici-tüketici ve halka tampon (Ödev 23–24)",
+  "sorular": [
+    {
+      "soru": "Üretici-tüketici kuyruğu nasıl yazılır?",
+      "kisa": "Bir mutex, bir `std::queue`, bir `std::condition_variable`. Üretici kilitle-koy-bırak-`notify_one`; tüketici `wait(kilit, koşul)` ile eleman gelene ya da kuyruk kapanana kadar uyur.",
+      "maddeler": [
+        "Busy wait (`while (bos) {}`) CPU yakar; sleep ile yoklamak gecikme ekler.",
+        "`wait` için `std::unique_lock` gerekir: bekleme sırasında kilidi bırakıp geri alır.",
+        "notify'ı kilidin dışında çağırmak uyanan thread'in hemen kilidi almasını sağlar."
+      ],
+      "mulakatta": "Mutex + queue + condition_variable; koşullu wait ve kapatma bayrağı.",
+      "gorsel": "kart12_1"
+    },
+    {
+      "soru": "Sahte uyanma (spurious wakeup) nedir? Neden `wait` bir koşul ile çağrılır?",
+      "kisa": "Thread `notify` olmadan da uyanabilir; ayrıca başka bir tüketici elemanı senden önce almış olabilir. Uyanınca koşul yeniden kontrol edilmeli.",
+      "maddeler": [
+        "`cv.wait(kilit, [&]{ return !q.empty() || kapali; });` bu döngüyü içinde yapar.",
+        "Koşulsuz `wait(kilit)` + `if` ile boş kuyruktan okuma: tanımsız davranış."
+      ],
+      "mulakatta": "wait'i her zaman koşul lambda'sıyla çağırırım."
+    },
+    {
+      "soru": "Kuyruğu nasıl kapatırsın? Neden `notify_all`?",
+      "kisa": "Kilit altında `kapali = true`, sonra `notify_all()`. `al()` \"boş ve kapalı\" görünce false döner; tüketici döngüsü biter.",
+      "maddeler": [
+        "`notify_one` yalnız bir tüketiciyi uyandırır; diğerleri sonsuza dek bekler, program kapanmaz.",
+        "Kapattıktan sonra kuyrukta kalanlar yine işlenir; yalnız yeni eleman kabul edilmez.",
+        "Alternatif: her tüketici için bir \"zehir hapı\" (özel bitiş elemanı) koymak."
+      ],
+      "mulakatta": "Kapatma bir bayrak ve notify_all; tüketiciler kalanı bitirip çıkar."
+    },
+    {
+      "soru": "Halka tampon nedir, neden gerçek zamanlıda tercih edilir?",
+      "kisa": "Sabit boyutlu bir dizi ve dolaşan iki konum (baş ve adet). Bellek bir kez ayrılır, çalışma sırasında hiç `new` yoktur; boyut sınırlı olduğu için gecikme de sınırlıdır.",
+      "maddeler": [
+        "Yazılacak yer `(bas + adet) % kapasite`.",
+        "Kapasite 2'nin kuvvetiyse `% N` yerine `& (N - 1)`.",
+        "Yalnız iki indeks tutarsan boş ve dolu aynı görünür: adet tut ya da bir yeri boş bırak."
+      ],
+      "mulakatta": "Halka tampon: sabit bellek, sınırlı gecikme, dolunca ne yapacağın senin politikan.",
+      "gorsel": "kart12_4"
+    },
+    {
+      "soru": "Kamera dedektörden hızlıysa ne yaparsın?",
+      "kisa": "Sınırsız kuyruk bellek ve gecikme biriktirir. Canlı görüntüde en eski kareyi düşür, en yeniyi işle; düşen kareleri say ve raporla.",
+      "maddeler": [
+        "Komut ya da kayıt kuyruğunda tersi: hiçbir şey kaybolmamalı, dolunca üreticiyi beklet ya da reddet.",
+        "Sık kullanılan aşırı uç: tek yuvalı \"son kare\" tamponu.",
+        "Takipçi düşen kareyi bilirse tahmin adımını iki kez yapar (dt büyür)."
+      ],
+      "mulakatta": "Canlıda gecikmeyi sabit tutmak için eski kareyi düşürürüm; düşeni sayarım."
+    },
+    {
+      "soru": "`std::atomic` ne zaman yeter, ne zaman mutex gerekir?",
+      "kisa": "Tek bir değişkenin bölünmez okunması/yazılması yeterliyse atomic (sayaç, dur bayrağı). Birden çok değişkenin birlikte tutarlı kalması gerekiyorsa mutex.",
+      "maddeler": [
+        "`++a` atomiktir; `a = a + 1` iki ayrı işlemdir.",
+        "İki ayrı atomic arasında başka thread araya girebilir: bas ve adet'i birlikte atomic yapmak yetmez.",
+        "Kilitsiz yapılar (SPSC halka tampon) atomic ve bellek sıralamasıyla (acquire/release) yazılır; doğru yazmak zordur."
+      ],
+      "mulakatta": "Bağımsız sayaç ve bayrakta atomic, birlikte değişen alanlarda mutex."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "no": "04",
+  "odevler": [
+    7,
+    8
+  ],
+  "konu": "OOP, akıllı işaretçiler, taşıma",
+  "sorular": [
+    {
+      "soru": "Sanal fonksiyon çağrısı nasıl çalışır? Maliyeti ne?",
+      "kisa": "Her nesnede gizli bir `vptr` vardır; çağrı vptr → vtable → doğru fonksiyon yoluyla yapılır.",
+      "maddeler": [
+        "Maliyet: nesne başına bir işaretçi, çağrı başına bir dolaylılık ve en önemlisi inline edilememe.",
+        "Piksel başına çağrılan küçük fonksiyonda pahalı, kare başına bir kez çağrılan dedektörde önemsiz."
+      ],
+      "mulakatta": "Sanal çağrı bir tablo üzerinden dolaylı çağrıdır; sıcak döngüde kaçınırım.",
+      "gorsel": "kart04_1"
+    },
+    {
+      "soru": "`override` ve `final` ne işe yarar?",
+      "kisa": "`override` \"tabandakini eziyorum\" sözüdür, imza tutmazsa derleme hatası verir; `final` daha fazla ezilmeyi yasaklar.",
+      "maddeler": [
+        "`override` olmasa, `const` unutulduğunda sessizce yeni bir fonksiyon olur ve sanal çağrı onu hiç çalıştırmaz.",
+        "`final` derleyiciye sanallığı kaldırma fırsatı da verir."
+      ],
+      "mulakatta": "Ezdiğim her fonksiyona override yazarım.",
+      "kod": "struct Taban { virtual std::string ad() const; };\nstruct T : Taban {\n    std::string ad() override;  // HATA: const unutuldu,\n};                              // override sayesinde yakalandı"
+    },
+    {
+      "soru": "`shared_ptr` nasıl çalışır? Döngüsel referans ve `weak_ptr`?",
+      "kisa": "Nesnenin yanında atomik bir sayaç tutar; son `shared_ptr` ölünce nesneyi siler.",
+      "maddeler": [
+        "A, B'yi ve B, A'yı shared_ptr ile tutarsa sayaç hiç sıfırlanmaz ve ikisi de sızar.",
+        "Bir yönü `weak_ptr` yap: sayacı artırmaz, kullanmadan önce `lock()` ile hâlâ yaşıyor mu diye sorulur.",
+        "Atomik sayaç yüzünden kopyası unique_ptr'dan pahalıdır."
+      ],
+      "mulakatta": "Varsayılanım unique_ptr; gerçekten ortak sahiplik varsa shared_ptr.",
+      "gorsel": "kart04_3"
+    },
+    {
+      "soru": "`make_unique` / `make_shared` neden `new` yerine tercih edilir?",
+      "kisa": "`new` yazmazsın, sızıntı fırsatı kalmaz; `make_shared` ayrıca tek bellek ayırması yapar.",
+      "maddeler": [
+        "`make_shared` nesne ile kontrol bloğunu tek seferde ayırır: daha hızlı, önbellek dostu.",
+        "Eski C++'ta `f(unique_ptr<A>(new A), g())` gibi çağrılarda istisna güvenliği sorunu vardı."
+      ],
+      "mulakatta": "Kodumda çıplak new görmek istemem."
+    },
+    {
+      "soru": "Nesne dilimleme (object slicing) nedir?",
+      "kisa": "Türemiş bir nesneyi taban sınıfa DEĞERLE kopyalayınca türemiş kısmın atılmasıdır.",
+      "maddeler": [
+        "Sonra sanal çağrılar tabanın fonksiyonunu çalıştırır.",
+        "`std::vector<Dedektor>` değil, `std::vector<std::unique_ptr<Dedektor>>`."
+      ],
+      "mulakatta": "Çok biçimli nesneleri referans ya da işaretçiyle tutarım.",
+      "gorsel": "kart04_5"
+    },
+    {
+      "soru": "Şablon içinde `T&&` her zaman sağ değer referansı mıdır?",
+      "kisa": "Hayır: `T` çıkarsanıyorsa bu bir iletme referansıdır, hem lvalue hem rvalue bağlanır.",
+      "maddeler": [
+        "İçeride orijinal türü korumak için `std::forward<T>(x)` kullanılır. `emplace_back` böyle çalışır.",
+        "Somut türde (`void g(Kare&& k)`) ise yalnız sağ değer alır."
+      ],
+      "mulakatta": "T&& + çıkarım = iletme referansı; std::forward ile iletilir.",
+      "kod": "template <class T>\nvoid ilet(T&& x) { hedef(std::forward<T>(x)); }\n\nKare k(1, 10);\nilet(k);             // T = Kare&   (lvalue)\nilet(Kare(2, 10));   // T = Kare    (rvalue)"
+    }
+  ]
+}

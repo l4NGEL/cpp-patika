@@ -1,0 +1,69 @@
+{
+  "no": "02",
+  "odevler": [
+    3,
+    4
+  ],
+  "konu": "struct, class, kurucular",
+  "sorular": [
+    {
+      "soru": "`struct` ile `class` arasındaki fark nedir?",
+      "kisa": "Tek fark varsayılan erişim: `struct`'ta her şey `public`, `class`'ta `private`.",
+      "maddeler": [
+        "Gelenek: yalnız veri taşıyan düz yapılar (Kutu, Tespit) için `struct`.",
+        "Korunması gereken kuralı olan türler (Goruntu: boyut ile veri uyumlu kalmalı) için `class`."
+      ],
+      "mulakatta": "Teknik fark yalnız varsayılan erişim; seçim niyeti anlatır."
+    },
+    {
+      "soru": "Üye ilklendirme listesi neden tercih edilir? Üyeler hangi sırayla kurulur?",
+      "kisa": "Liste üyeyi doğrudan doğru değerle kurar; gövdede atama önce kurup sonra değiştirir.",
+      "maddeler": [
+        "`const` üyeler, referans üyeler ve varsayılan kurucusu olmayan üyeler yalnız listede kurulabilir.",
+        "Sıra listedeki sıra DEĞİL, sınıfta bildirildikleri sıradır."
+      ],
+      "mulakatta": "İlklendirme listesi kurar, gövde atar; sıra bildirim sırasıdır.",
+      "kod": "class Goruntu {\n    int genislik_;            // 1. kurulur\n    std::vector<uint8_t> veri_; // 2. kurulur\npublic:\n    Goruntu(int g, int y)\n        : genislik_(g), veri_(g * y) {}  // liste\n};"
+    },
+    {
+      "soru": "`explicit` kurucu ne işe yarar?",
+      "kisa": "Tek argümanlı kurucunun gizlice tür dönüşümü için kullanılmasını engeller.",
+      "maddeler": [
+        "`explicit` olmasa `HamTampon t = 5;` ya da `f(5)` sessizce derlenir; çoğu zaman bir hatayı gizler."
+      ],
+      "mulakatta": "Tek argümanlı kurucuları varsayılan olarak explicit yaparım.",
+      "kod": "struct A { explicit A(int n); };\nvoid f(A a);\n\nf(5);      // HATA: explicit, gizli dönüşüm yok\nf(A(5));   // tamam, açıkça istedim"
+    },
+    {
+      "soru": "`const` üye fonksiyon nedir? `mutable` ne işe yarar?",
+      "kisa": "Sonundaki `const`, \"bu fonksiyon nesneyi değiştirmez\" sözüdür.",
+      "maddeler": [
+        "const nesne ya da const referans üzerinden yalnız const fonksiyonlar çağrılabilir.",
+        "`mutable` üye const fonksiyonda da değişebilir: önbellek, mutex, sayaç gibi."
+      ],
+      "mulakatta": "const doğruluğu derleyiciye kontrol ettirilen bir sözleşmedir.",
+      "kod": "int genislik() const { return genislik_; }  // okur\nvoid doldur(uint8_t d);                    // değiştirir\n\nconst Goruntu& g = ...;\ng.genislik();  // tamam\ng.doldur(0);   // HATA: const nesne"
+    },
+    {
+      "soru": "`static` üye değişken ve `static` üye fonksiyon nedir?",
+      "kisa": "Static üye nesneye değil sınıfa aittir: bütün nesneler tek kopyasını paylaşır.",
+      "maddeler": [
+        "Static fonksiyonun `this`'i yoktur, `Sinif::f()` diye çağrılır.",
+        "C++17'de `static inline int x = 0;` başlıkta tanımlanabilir (Ödev 06'daki canlı sayacı)."
+      ],
+      "mulakatta": "static üye sınıf düzeyinde ortak durumdur.",
+      "gorsel": "kart02_5"
+    },
+    {
+      "soru": "Bir görüntüyü satır satır mı, sütun sütun mu dolaşmak hızlı? Neden?",
+      "kisa": "Satır satır: bellek satır-öncelikli olduğu için ardışık pikseller bellekte de yan yanadır.",
+      "maddeler": [
+        "CPU belleği 64 baytlık parçalar hâlinde önbelleğe getirir; satır satır giderken hepsini kullanırsın.",
+        "Sütun sütun giderken her adım bir satır boyu atlar; neredeyse her erişim önbellekte ıskalanır.",
+        "Fark birkaç kat olabilir. Ödev 21'de ölçeceğiz."
+      ],
+      "mulakatta": "Dış döngü y, iç döngü x: belleği sırayla gez.",
+      "gorsel": "kart02_6"
+    }
+  ]
+}

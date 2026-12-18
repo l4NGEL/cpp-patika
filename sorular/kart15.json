@@ -1,0 +1,94 @@
+{
+  "no": "15",
+  "odevler": [
+    29,
+    30
+  ],
+  "konu": "hata ayıklama ve final (Ödev 29–30)",
+  "sorular": [
+    {
+      "soru": "AddressSanitizer neyi yakalar, neyi yakalamaz?",
+      "kisa": "Bellek erişim hatalarını, oluştukları anda: dizi sınırı aşımı, silinmiş belleğe erişim, çift silme, yığın taşması. Mantık hatası, sonsuz döngü ve başlatılmamış değişkeni yakalamaz.",
+      "maddeler": [
+        "Program 2–3 kat yavaşlar; testlerde ve CI'da açık tutulur.",
+        "Başlatılmamış bellek için MemorySanitizer (Clang/Linux), veri yarışı için ThreadSanitizer.",
+        "MSVC: `/fsanitize=address`; GCC/Clang: `-fsanitize=address -fno-omit-frame-pointer`."
+      ],
+      "mulakatta": "ASan bellek hatasını anında ve satırıyla gösterir; mantık hataları için test ve debugger.",
+      "tablo": [
+        [
+          "Hata",
+          "Yakalayan"
+        ],
+        [
+          "dizi taşması, use-after-free",
+          "ASan"
+        ],
+        [
+          "veri yarışı",
+          "TSan"
+        ],
+        [
+          "başlatılmamış değişken",
+          "derleyici uyarısı, MSan"
+        ],
+        [
+          "sonsuz döngü, yanlış formül",
+          "test + debugger"
+        ]
+      ]
+    },
+    {
+      "soru": "Use-after-free'ye bir örnek ver.",
+      "kisa": "Vektörün bir elemanına referans al, sonra `push_back` yap: kapasite doluysa vektör yeni blok ayırıp eskisini siler; referans silinmiş belleği gösterir.",
+      "maddeler": [
+        "Aynısı `string` ile `c_str()`, iteratörler ve `unique_ptr` sahipliği taşındıktan sonra da olur.",
+        "Çözüm: değeri kopyala, indeks tut ya da önce `reserve` et.",
+        "Debug'da \"çalışıyor\" görünebilir: silinen bellek henüz başkasına verilmemiştir."
+      ],
+      "mulakatta": "Referansı, belleği taşıyabilecek bir işlemden sonra kullanmam; indeks ya da kopya tutarım.",
+      "gorsel": "kart15_2"
+    },
+    {
+      "soru": "Debugger'da hangi adımları kullanırsın?",
+      "kisa": "Kesme noktası (F9), başlat (F5), satır satır (F10), fonksiyona gir (F11), çık (Shift+F11); değişkenleri izle, çağrı yığınına bak.",
+      "maddeler": [
+        "Koşullu kesme noktası: `i == 1000` olunca dur.",
+        "Asılı programda \"Tümünü Kes\": o an hangi satırda?",
+        "Çökmede çağrı yığını: hata STL içinde görünse bile senin çağıran satırın yığının aşağısındadır."
+      ],
+      "mulakatta": "Çağrı yığını ve değişken izleme ile hipotezimi adım adım doğrularım."
+    },
+    {
+      "soru": "Debug'da çalışıp Release'te bozulan kodun nedeni genelde nedir?",
+      "kisa": "Tanımsız davranış: başlatılmamış değişken, sınır dışı erişim, veri yarışı, işaretli taşma. Optimizasyon bu varsayımları kullanır ve sonuç değişir.",
+      "maddeler": [
+        "Debug belleği belirli değerlerle doldurur (0xCC), Release doldurmaz.",
+        "Zamanlama değişince yarış koşulları ortaya çıkar.",
+        "Uyarıları (W4, -Wall) hata gibi ele al; sanitizer'larla test et."
+      ],
+      "mulakatta": "Release'te bozulan kod tanımsız davranıştır; sanitizer ve uyarılarla ararım."
+    },
+    {
+      "soru": "Bir hatayı sistematik olarak nasıl ayıklarsın?",
+      "kisa": "Yeniden üret → en küçük örneğe indir → hipotez kur → ölç/gözle (debugger, log, sanitizer) → düzelt → hatayı yakalayan bir test ekle.",
+      "maddeler": [
+        "İlk hatayı oku; sonrakiler onun sonucu olabilir.",
+        "Belirtiyi gizleme (try/catch ile susturma), nedeni düzelt.",
+        "\"Son çalışan sürüm\" ile ikili arama (git bisect)."
+      ],
+      "mulakatta": "Mülakatta en zor hatamı bu adımlarla anlatırım: belirti, araç, neden, düzeltme, test."
+    },
+    {
+      "soru": "Kalman filtresini tahtada nasıl anlatırsın?",
+      "kisa": "Durumu seç (konum, hız), hareket modelini F ile yaz, belirsizliği P ile taşı; ölçüm gelince tahmin ile ölçümü, güvenilirliklerine göre K ile karıştır.",
+      "maddeler": [
+        "Q: modelin bilmediği hareket (ivme). Büyükse filtre ölçüme daha çok güvenir.",
+        "R: sensör gürültüsü. Büyükse filtre tahmine daha çok güvenir.",
+        "S = HPHᵀ + R yeniliğin belirsizliği; Mahalanobis kapısı bunu kullanır."
+      ],
+      "mulakatta": "Kalman, tahmin ile ölçümü belirsizliklerine göre ağırlıklandırarak birleştirir.",
+      "kod": "tahmin:   x = F x\n          P = F P Fᵀ + Q\nguncelle: y = z − H x\n          S = H P Hᵀ + R\n          K = P Hᵀ S⁻¹\n          x = x + K y\n          P = (I − K H) P"
+    }
+  ]
+}
