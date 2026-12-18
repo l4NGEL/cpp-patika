@@ -1,47 +1,62 @@
+
 #include "cozum.hpp"
-
 #include <stdexcept>
+#include <algorithm>
 
-// (void)... satırlarını kendi kodunu yazınca sil.
+// Kurucu
+Goruntu::Goruntu(
+    int genislik,
+    int yukseklik,
+    std::uint8_t baslangic
+)
+    : genislik_(genislik),
+      yukseklik_(yukseklik)
+{
+    // Önce boyutları kontrol et
+    if (genislik <= 0 || yukseklik <= 0) {
+        throw std::invalid_argument("Boyut pozitif olmali");
+    }
 
-Goruntu::Goruntu(int genislik, int yukseklik, std::uint8_t baslangic)
-    : genislik_(genislik), yukseklik_(yukseklik) {
-    (void)baslangic;
-    // TODO: önce boyutu kontrol et, sonra veri_'yi kur.
-    // (İstersen veri_'yi de yukarıdaki ilklendirme listesinde kurabilirsin; ama o zaman
-    //  kontrol nerede yapılmalı? Düşün.)
+    // Görüntü belleğini oluştur
+    std::size_t toplam = 
+        static_cast<std::size_t>(genislik_) *
+        static_cast<std::size_t>(yukseklik_);
+
+    veri_.assign(toplam, baslangic);
 }
 
+// Koordinat görüntünün içinde mi?
 bool Goruntu::icinde_mi(int x, int y) const {
-    (void)x;
-    (void)y;
-    // TODO
-    return false;
+    return x >= 0 &&
+           y >= 0 &&
+           x < genislik_ &&
+           y < yukseklik_;
 }
 
+// 2B koordinatı 1B indeksine dönüştür
 std::size_t Goruntu::indeks(int x, int y) const {
-    (void)x;
-    (void)y;
-    // TODO
-    return 0;
+    return static_cast<std::size_t>(y) * genislik_ + x;
 }
 
+// Sadece okuma yapan at
 std::uint8_t Goruntu::at(int x, int y) const {
-    (void)x;
-    (void)y;
-    // TODO
-    return 0;
+    if (!icinde_mi(x, y)) {
+        throw std::out_of_range("Piksel koordinati goruntu disinda");
+    }
+
+    return veri_[indeks(x, y)];
 }
 
+// Okuma ve değiştirme yapan at
 std::uint8_t& Goruntu::at(int x, int y) {
-    (void)x;
-    (void)y;
-    // TODO: şimdilik derlensin diye geçici bir değişken döndürüyoruz. Bunu sil.
-    static std::uint8_t gecici = 0;
-    return gecici;
+    if (!icinde_mi(x, y)) {
+        throw std::out_of_range("Piksel koordinati goruntu disinda");
+    }
+
+    return veri_[indeks(x, y)];
 }
 
+// Bütün pikselleri aynı değere getir
 void Goruntu::doldur(std::uint8_t deger) {
-    (void)deger;
-    // TODO
+    std::fill(veri_.begin(), veri_.end(), deger);
 }
