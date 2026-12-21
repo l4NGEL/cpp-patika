@@ -22,16 +22,23 @@ Gün uzarsa önce "Zorlu ek"i bırak; dil kartını ve sesli anlatımı bırakma
    ilk o gelir.
 4. Bir gün yetişmezse kalan ödev ertesi günün başına kayar; 7. gün tampon olarak da kullanılır. Ödev atlanmaz.
 
-## Kurulum (Windows)
-1. **Visual Studio 2022** (Community yeterli): "Desktop development with C++" iş yükü ve
-   "C++ CMake tools for Windows" bileşeni.
-2. **Python 3** (yalnız tarayıcı arayüzü için; komut satırından çalışacaksan gerekmez).
-3. Üçüncü taraf kütüphaneler repoda yok (boyutları büyük). İhtiyaç olunca indir:
-   - **Eigen 3.4.0** (Ödev 13–16, 30): https://gitlab.com/libeigen/eigen/-/releases/3.4.0 → arşivin
-     içindeki klasörü `ucuncu/eigen/` olarak aç (`ucuncu/eigen/Eigen/Dense` var olmalı).
-   - **OpenCV 4.14.0** (Ödev 26–28): https://github.com/opencv/opencv/releases → Windows paketini
-     aç, içindeki `build` klasörü `ucuncu/opencv/build/` olacak şekilde koy.
-   Klasör yoksa CMake o ödevleri atlar, diğerleri derlenir.
+## Hızlı kurulum (Windows)
+```powershell
+git clone https://github.com/l4NGEL/cpp-patika
+cd cpp-patika
+.\kurulum.ps1
+```
+`kurulum.ps1` sırayla şunları yapar: Visual Studio 2022'nin C++ derleyicisini ve CMake'i kontrol eder
+(yoksa ne kuracağını söyler), OpenCV 4.14.0'ı resmî GitHub sürümünden indirip `ucuncu/opencv`'ye açar
+(~200 MB; yalnız Ödev 26–28 kullanır, `-OpenCVYok` ile atlanır) ve Ödev 01'i derleyip dener.
+Eigen 3.4.0 repoda hazır gelir (`ucuncu/eigen`, MPL2 lisansı).
+
+Gerekenler: **Visual Studio 2022** (Community yeterli, "C++ ile masaüstü geliştirme" iş yükü) ve tarayıcı
+arayüzü için **Python 3**. PowerShell betik çalıştırmaya izin vermiyorsa:
+`powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`
+
+OpenCV'yi elle kurmak istersen: https://github.com/opencv/opencv/releases/tag/4.14.0 →
+`opencv-4.14.0-windows.exe`'yi çalıştır, çıkan `opencv` klasörünü `ucuncu/` içine koy.
 
 Çözümler: `main` dalındaki `cozum.cpp`'ler boş şablon. Benim çözümlerim `cozumlerim` dalında,
 ödevleri bitirdikçe ekleniyor. Önce kendin dene.
